@@ -37,7 +37,7 @@
 		--foreground: 222.2 45% 11%;
 
 		--muted: 210 40% 96.1%;
-		--muted-foreground: 215.4 25% 46.9%;
+		--muted-foreground: 215.4 25% 40%;
 
 		--popover: 0 0% 100%;
 		--popover-foreground: 222.2 45% 11%;
@@ -114,7 +114,7 @@
 			-apple-system,
 			'Segoe UI',
 			sans-serif;
-		font-weight: 100;
+		font-weight: 300;
 		font-style: normal;
 	}
 

@@ -76,33 +76,23 @@
 								</div>
 							</div>
 
-							<div class="text-sm">
-								{#if edu.thesis}
-									<a
-										href={edu.thesis.url}
-										class="text-primary hover:underline"
-										target="_blank"
-										rel="noopener noreferrer"
-									>
-										{edu.thesis.name}
-									</a>
-								{/if}
-								{#each edu.awards as award, i (award.name)}
-									<!-- Separator only between items, never trailing -->
-									{#if edu.thesis || i > 0}
-										•
+							<!-- Thesis and awards in one row; flex gap keeps the spacing around the bullets even -->
+							<div class="flex flex-wrap items-center gap-x-2 text-sm">
+								{#each [...(edu.thesis ? [edu.thesis] : []), ...edu.awards] as item, i (item.name)}
+									{#if i > 0}
+										<span aria-hidden="true">•</span>
 									{/if}
-									{#if award.url}
+									{#if item.url}
 										<a
-											href={award.url}
-											class="inline text-sm text-primary hover:underline"
+											href={item.url}
+											class="text-primary hover:underline"
 											target="_blank"
 											rel="noopener noreferrer"
 										>
-											{award.name}
+											{item.name}
 										</a>
 									{:else}
-										<span class="text-sm text-primary">{award.name}</span>
+										<span class="text-primary">{item.name}</span>
 									{/if}
 								{/each}
 							</div>
