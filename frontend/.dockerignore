@@ -1,0 +1,16 @@
+# Installed and built inside the image
+node_modules
+.svelte-kit
+build
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Not needed for the image
+Dockerfile*
+.dockerignore
+tests
+*.log
+.DS_Store

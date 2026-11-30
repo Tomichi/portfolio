@@ -1,0 +1,77 @@
+# Production stack on the EC2 server (tomas-michna.com).
+# Lives on the server as ~/docker-compose.yml + ~/traefik.yml + ~/.env (see .env.example).
+# Apply changes: copy both files to the server, then `docker compose up -d`.
+
+# Fixed project name, so containers and the certificate volume (ubuntu_traefik-certificates)
+# stay the same no matter which directory compose is run from.
+name: ubuntu
+
+services:
+  traefik:
+    image: traefik:v2.11
+    container_name: traefik
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./traefik.yml:/etc/traefik/traefik.yml:ro
+      - traefik-certificates:/letsencrypt
+    networks:
+      - web
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.dashboard.rule=Host(`traefik.tomas-michna.com`)"
+      - "traefik.http.routers.dashboard.service=api@internal"
+      - "traefik.http.routers.dashboard.entrypoints=websecure"
+      - "traefik.http.routers.dashboard.tls.certresolver=letsencrypt"
+      - "traefik.http.middlewares.auth.basicauth.users=${TRAEFIK_DASHBOARD_USERS:?set in .env}"
+      - "traefik.http.routers.dashboard.middlewares=auth@docker"
+      - "com.centurylinklabs.watchtower.enable=true"
+
+  app:
+    image: ghcr.io/tomichi/portfolio:latest
+    container_name: portfolio
+    restart: unless-stopped
+    networks:
+      - web
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.app.rule=Host(`tomas-michna.com`)"
+      - "traefik.http.routers.app.entrypoints=websecure"
+      - "traefik.http.routers.app.tls=true"
+      - "traefik.http.routers.app.tls.certresolver=letsencrypt"
+      - "traefik.http.services.app.loadbalancer.server.port=3000"
+      - "traefik.http.middlewares.secure-headers.headers.forceSTSHeader=true"
+      - "traefik.http.middlewares.secure-headers.headers.stsIncludeSubdomains=true"
+      - "traefik.http.middlewares.secure-headers.headers.stsPreload=true"
+      - "traefik.http.middlewares.secure-headers.headers.stsSeconds=31536000"
+      - "traefik.http.middlewares.ratelimit.ratelimit.average=100"
+      - "traefik.http.middlewares.ratelimit.ratelimit.burst=50"
+      - "traefik.http.routers.app.middlewares=secure-headers@docker,ratelimit@docker"
+      - "com.centurylinklabs.watchtower.enable=true"
+
+  watchtower:
+    image: containrrr/watchtower
+    container_name: watchtower
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    command: --interval 300 --cleanup
+    environment:
+      - DOCKER_API_VERSION=1.44
+    restart: unless-stopped
+    networks:
+      - web
+
+networks:
+  web:
+    name: web
+    driver: bridge
+
+volumes:
+  traefik-certificates:
+    driver: local
+

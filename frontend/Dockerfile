@@ -1,47 +1,42 @@
-FROM node:20.11-alpine3.19 AS builder
+# syntax=docker/dockerfile:1
+
+FROM node:24-alpine AS builder
 
 WORKDIR /app
 
-ENV PNPM_HOME="/pnpm" \
-    PATH="$PNPM_HOME:$PATH" \
-    HUSKY=0 \
-    CI=true
+ENV CI=true \
+    COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 
-RUN apk add --no-cache tini python3 make g++
+# pnpm version comes from "packageManager" in package.json
+RUN corepack enable
 
-RUN corepack enable && \
-    corepack prepare pnpm@8.15.1 --activate
-
-COPY package.json pnpm-lock.yaml ./
-
-RUN pnpm install
-
+COPY package.json pnpm-lock.yaml .npmrc ./
+RUN --mount=type=cache,id=pnpm-store,target=/root/.local/share/pnpm/store \
+    pnpm install --frozen-lockfile
 
 COPY . .
+RUN pnpm build
 
-RUN pnpm build && pnpm prune --prod
 
-FROM node:20.11-alpine3.19
+# adapter-node bundles everything the server needs into build/,
+# so the runtime image needs no node_modules at all.
+FROM node:24-alpine
 
 WORKDIR /app
 
+ENV NODE_ENV=production \
+    PORT=3000
 
-RUN apk add --no-cache tini curl
+RUN apk add --no-cache tini
 
-RUN addgroup -S -g 1001 appgroup && \
-    adduser -S -u 1001 -G appgroup appuser
-
-
+# Files stay owned by root: the app runs as "node" and cannot modify its own code.
+COPY package.json ./
 COPY --from=builder /app/build ./build
-COPY --from=builder /app/node_modules ./node_modules
-COPY --from=builder /app/package.json ./
 
-RUN chown -R appuser:appgroup /app
-
-USER appuser
+USER node
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
-    CMD curl -f http://127.0.0.1:3000/health || exit 1
+    CMD wget -q --spider http://127.0.0.1:3000/health || exit 1
 
 EXPOSE 3000
 
