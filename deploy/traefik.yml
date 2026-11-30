@@ -15,7 +15,7 @@ entryPoints:
 certificatesResolvers:
   letsencrypt:
     acme:
-      email: michna12@gmail.com
+      email: contact@tomas-michna.com
       storage: /letsencrypt/acme.json
       httpChallenge:
         entryPoint: web
