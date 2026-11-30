@@ -27,7 +27,10 @@ WORKDIR /app
 ENV NODE_ENV=production \
     PORT=3000
 
-RUN apk add --no-cache tini
+# The app only needs the node binary; drop the bundled package managers (and their CVEs).
+RUN apk add --no-cache tini && \
+    rm -rf /usr/local/lib/node_modules /usr/local/bin/npm /usr/local/bin/npx \
+           /usr/local/bin/corepack /usr/local/bin/yarn /usr/local/bin/yarnpkg /opt/yarn-*
 
 # Files stay owned by root: the app runs as "node" and cannot modify its own code.
 COPY package.json ./
