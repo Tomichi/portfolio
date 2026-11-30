@@ -8,6 +8,14 @@
 	export let data: PageData;
 </script>
 
+<svelte:head>
+	<title>{data.profile.name} – {data.profile.role}</title>
+	<meta
+		name="description"
+		content="Data engineer & computer vision specialist with strong mathematical foundation."
+	/>
+</svelte:head>
+
 <Hero
 	name={data.profile.name}
 	role={data.profile.role}
