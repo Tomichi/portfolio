@@ -1,15 +1,14 @@
 <script lang="ts">
-	let {
-		href,
-		external = false,
-		children,
-		onClick
-	} = $props<{
+	import type { Snippet } from 'svelte';
+
+	interface Props {
 		href: string;
 		external?: boolean;
-		children?: import('svelte').Snippet;
+		children?: Snippet;
 		onClick?: (e: MouseEvent) => void;
-	}>();
+	}
+
+	let { href, external = false, children, onClick }: Props = $props();
 
 	function handleClick(e: MouseEvent) {
 		if (onClick) onClick(e);

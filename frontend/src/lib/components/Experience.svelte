@@ -50,7 +50,7 @@
 								<div class="space-y-2">
 									<h4 class="text-sm font-medium">Technologies</h4>
 									<div class="flex flex-wrap gap-2">
-										{#each project.technologies as tech}
+										{#each project.technologies as tech (tech)}
 											<span class="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs text-primary">
 												{tech}
 											</span>
@@ -62,7 +62,7 @@
 								<div class="space-y-2">
 									<h4 class="text-sm font-medium">Key Achievements</h4>
 									<ul class="space-y-1">
-										{#each project.highlights as highlight}
+										{#each project.highlights as highlight (highlight)}
 											<li class="flex items-start text-sm text-muted-foreground">
 												<span class="mr-2 text-primary">→</span>
 												<span>{highlight}</span>

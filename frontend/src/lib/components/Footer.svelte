@@ -18,7 +18,7 @@
 			</span>
 
 			<div class="flex items-center gap-6">
-				{#each githubProjects as project}
+				{#each githubProjects as project (project.url)}
 					<a
 						href={project.url}
 						target="_blank"

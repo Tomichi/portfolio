@@ -40,7 +40,10 @@ export default ts.config(
       '@typescript-eslint/no-unused-vars': [
         'error',
         { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }
-      ]
+      ],
+      // resolve() only matters when the app is served under a base path, which this site
+      // is not; the rule would also flag every external link. goto() etc. stay checked.
+      'svelte/no-navigation-without-resolve': ['error', { ignoreLinks: true }]
     }
   }
 );

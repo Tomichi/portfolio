@@ -28,7 +28,7 @@
 
 	<!-- Blog Posts Grid -->
 	<div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-		{#each data.posts as post}
+		{#each data.posts as post (post.slug)}
 			<article
 				class="group relative flex flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-all duration-300 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/5"
 			>
@@ -44,7 +44,7 @@
 							/>
 							{#if post.tags?.length}
 								<div class="absolute bottom-4 left-4 flex flex-wrap gap-2">
-									{#each post.tags as tag}
+									{#each post.tags as tag (tag)}
 										<span
 											class="rounded-full bg-background/80 px-3 py-1 text-xs font-medium text-foreground backdrop-blur-sm"
 										>

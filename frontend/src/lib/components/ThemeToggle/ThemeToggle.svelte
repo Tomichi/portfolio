@@ -38,7 +38,7 @@
 			role="menu"
 		>
 			<div class="py-1">
-				{#each Object.values(Theme) as themeOption}
+				{#each Object.values(Theme) as themeOption (themeOption)}
 					<button
 						class="flex w-full items-center px-4 py-2 text-sm text-foreground
                                transition-colors hover:bg-muted/50"

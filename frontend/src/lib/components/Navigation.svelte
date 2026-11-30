@@ -39,7 +39,7 @@
 			</NavLink>
 
 			<div class="flex items-center gap-3 text-sm sm:gap-6 sm:text-base">
-				{#each navLinks as link}
+				{#each navLinks as link (link.href)}
 					<NavLink href={link.href} onClick={(e) => handleNavClick(e, link.href)}>
 						{link.label}
 					</NavLink>

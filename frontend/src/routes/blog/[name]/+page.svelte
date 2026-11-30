@@ -68,7 +68,7 @@
 
 			{#if data.post.tags?.length}
 				<div class="flex flex-wrap justify-center gap-2">
-					{#each data.post.tags as tag}
+					{#each data.post.tags as tag (tag)}
 						<span class="rounded-full bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary">
 							{tag}
 						</span>

@@ -1,16 +1,14 @@
 <script lang="ts">
-	import { Sun, Moon } from 'lucide-svelte';
+	import { Sun, Moon } from '@lucide/svelte';
 	import { Theme, type ThemeType } from '$lib/theme';
 
-	let {
-		theme,
-		size = 'md',
-		className = ''
-	} = $props<{
+	interface Props {
 		theme: ThemeType;
 		size?: 'sm' | 'md';
 		className?: string;
-	}>();
+	}
+
+	let { theme, size = 'md', className = '' }: Props = $props();
 
 	let iconClass = $derived(`${size === 'sm' ? 'h-4 w-4' : 'h-5 w-5'} ${className}`);
 </script>

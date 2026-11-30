@@ -55,7 +55,7 @@
 
 				<div class="rounded-lg border border-border bg-card p-6 shadow-sm">
 					<h3 class="mb-4 text-xl font-semibold">Education</h3>
-					{#each education as edu}
+					{#each education as edu (edu.degree)}
 						<div class="mb-6 space-y-3">
 							<div class="flex items-start gap-4">
 								{#if edu.logo}
@@ -75,10 +75,12 @@
 										href={edu.thesis.url}
 										class="text-primary hover:underline"
 										target="_blank"
-										rel="noopener noreferrer">{edu.thesis.name}</a
-									> •
+										rel="noopener noreferrer"
+									>
+										{edu.thesis.name}
+									</a> •
 								{/if}
-								{#each edu.awards as award, i}
+								{#each edu.awards as award, i (award.name)}
 									{#if i > 0}
 										•
 									{/if}
@@ -87,8 +89,10 @@
 											href={award.url}
 											class="inline text-sm text-primary hover:underline"
 											target="_blank"
-											rel="noopener noreferrer">{award.name}</a
+											rel="noopener noreferrer"
 										>
+											{award.name}
+										</a>
 									{:else}
 										<span class="text-sm text-primary">{award.name}</span>
 									{/if}
@@ -105,11 +109,11 @@
 				<div class="rounded-lg border border-border bg-card p-6 shadow-sm">
 					<h3 class="mb-4 text-xl font-semibold">Professional certifications</h3>
 					<div class="space-y-6">
-						{#each certifications as cert}
+						{#each certifications as cert (cert.issuer)}
 							<div class="space-y-3">
 								<h4 class="text-lg font-medium">{cert.issuer}</h4>
 								<ul class="space-y-2">
-									{#each cert.credentials as cred}
+									{#each cert.credentials as cred (cred.name)}
 										<li class="text-sm">
 											<div class="font-medium">{cred.name}</div>
 											<div class="text-muted-foreground">
@@ -127,7 +131,7 @@
 				<div class="rounded-lg border border-border bg-card p-6 shadow-sm">
 					<h3 class="mb-4 text-xl font-semibold">Hobbies & interests</h3>
 					<div class="space-y-4">
-						{#each hobbies as hobby}
+						{#each hobbies as hobby (hobby.name)}
 							<div>
 								<h4 class="text-base font-medium text-primary">{hobby.name}</h4>
 								{#if hobby.description}
@@ -141,11 +145,11 @@
 
 			<!-- Right Column -->
 			<div class="space-y-6">
-				{#each skills as { category, items }}
+				{#each skills as { category, items } (category)}
 					<div class="rounded-lg border border-border bg-card p-6 shadow-sm">
 						<h3 class="mb-4 text-xl font-semibold">{category}</h3>
 						<div class="flex flex-wrap gap-2">
-							{#each items as skill}
+							{#each items as skill (skill)}
 								<span class="rounded-full bg-primary/10 px-3 py-1 text-sm text-primary">
 									{skill}
 								</span>
@@ -158,7 +162,7 @@
 				<div class="rounded-lg border border-border bg-card p-6 shadow-sm">
 					<h3 class="mb-4 text-xl font-semibold">Additional achievements</h3>
 					<ul class="space-y-3 text-muted-foreground">
-						{#each achievements as achievement}
+						{#each achievements as achievement (achievement.text)}
 							<li class="flex items-start">
 								<span class="mr-2 text-primary">→</span>
 								<span>{achievement.text}</span>
@@ -171,7 +175,7 @@
 				<div class="rounded-lg border border-border bg-card p-6 shadow-sm">
 					<h3 class="mb-4 text-xl font-semibold">Languages</h3>
 					<div class="space-y-3">
-						{#each languages as lang}
+						{#each languages as lang (lang.name)}
 							<div class="flex items-center justify-between">
 								<span class="font-medium">{lang.emoji} {lang.name}</span>
 								<div class="text-sm">

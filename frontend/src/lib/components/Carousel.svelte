@@ -73,7 +73,7 @@
 	<!-- Pagination Dots -->
 	{#if items.length > itemsPerPage}
 		<div class="mt-8 flex justify-center gap-2">
-			{#each Array(maxIndex + 1) as _, index}
+			{#each Array(maxIndex + 1) as _, index (index)}
 				<button
 					class="h-2 w-2 rounded-full transition-all duration-200 {currentIndex === index
 						? 'bg-primary'
