@@ -17,6 +17,8 @@
 </script>
 
 <svelte:head>
+	<!-- Trusted static script that sets the theme class before first paint -->
+	<!-- eslint-disable-next-line svelte/no-at-html-tags, no-useless-escape -->
 	{@html `<script id="theme-init">${themeScript}<\/script>`}
 </svelte:head>
 

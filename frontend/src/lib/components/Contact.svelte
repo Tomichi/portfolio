@@ -5,6 +5,7 @@
 	import Github from '$lib/icons/Github.svelte';
 	import Number from '$lib/icons/Number.svelte';
 	import ContactRow from '$lib/components/ContactRow.svelte';
+	import { displayUrl } from '$lib/utils/url';
 	interface Props {
 		title: string;
 		subtitle: string;
@@ -27,9 +28,6 @@
 		icoNumber,
 		billingAddress
 	}: Props = $props();
-
-	// "https://www.linkedin.com/in/x/" -> "linkedin.com/in/x"
-	const displayUrl = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 </script>
 
 <section id="contact" class="bg-muted/80 py-20">

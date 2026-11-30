@@ -30,5 +30,17 @@ export default ts.config(
 	    parser: ts.parser
 	  }
 	}
+  },
+  {
+    rules: {
+      // TypeScript already reports undefined names, and no-undef does not understand
+      // type-only names such as Svelte's generics="T" (typescript-eslint recommends this).
+      'no-undef': 'off',
+      // Allow intentionally unused placeholders like `_` in `{#each items as _, i}`.
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }
+      ]
+    }
   }
 );

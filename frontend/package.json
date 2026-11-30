@@ -11,9 +11,9 @@
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"format": "prettier --write \"src/**/*.{js,ts,css,scss,svelte,html,md}\"",
 		"format:check": "prettier --check \"src/**/*.{js,ts,css,scss,svelte,html,md}\"",
-		"lint": "prettier --check \"src/**/*.{js,ts,css,scss,svelte,html,md}\" && eslint .",
+		"lint": "eslint .",
 		"test:unit": "vitest",
-		"test": "pnpm test:unit -- --run",
+		"test": "vitest run",
 		"clean": "rm -rf node_modules .svelte-kit build",
 		"analyze": "vite-bundle-analyzer"
 	},

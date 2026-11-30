@@ -51,6 +51,8 @@
 	<div
 		class="prose prose-lg mx-auto max-w-3xl dark:prose-invert prose-headings:font-bold prose-a:text-primary prose-a:no-underline prose-a:transition-colors hover:prose-a:text-primary/80 prose-pre:rounded-lg prose-img:rounded-lg"
 	>
+		<!-- Post content is our own HTML from $lib/data/blog-posts.ts, not user input -->
+		<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 		{@html data.post.content}
 	</div>
 
