@@ -1,3 +1,5 @@
+import robotCover from '$lib/assets/images/robot.webp';
+
 export interface BlogPost {
 	slug: string;
 	title: string;
@@ -17,7 +19,7 @@ export const blogPosts: BlogPost[] = [
 		readingTime: 3,
 		excerpt:
 			"At twenty-five, I faced a pivotal career choice: chase stability or pursue the unknown in a robotics startup. Here's my story of choosing the path less traveled, complete with mechanical toddlers, expensive if statements, and a team of Tomáš.",
-		coverImage: '/robot.webp',
+		coverImage: robotCover,
 		content: `
             <p>In 2020, I faced a choice that would define my career: chase stability or pursue the unknown. At twenty-five, standing at this crossroads, I chose the path that seemed to glow with possibility - even if it meant disappointing every sensible adult in my life.</p>
      

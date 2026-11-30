@@ -40,8 +40,7 @@
 					src={data.post.coverImage}
 					alt={`Cover image for ${data.post.title}`}
 					class="h-full w-full object-cover"
-					loading="lazy"
-					decoding="async"
+					fetchpriority="high"
 				/>
 			</div>
 		{/if}

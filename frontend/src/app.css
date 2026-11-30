@@ -2,6 +2,33 @@
 @import 'tailwindcss/components';
 @import 'tailwindcss/utilities';
 
+/*
+ * Roboto Flex, self-hosted (SIL OFL, see lib/assets/fonts/OFL.txt).
+ * Instanced by Google Fonts to the axes the site uses: wght 100-700 with GRAD fixed at -72.
+ * Preloaded in +layout.svelte.
+ */
+@font-face {
+	font-family: 'Roboto Flex';
+	font-style: normal;
+	font-weight: 100 700;
+	font-display: swap;
+	src: url('./lib/assets/fonts/roboto-flex-latin-ext.woff2') format('woff2');
+	unicode-range:
+		U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+		U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+		U+A720-A7FF;
+}
+@font-face {
+	font-family: 'Roboto Flex';
+	font-style: normal;
+	font-weight: 100 700;
+	font-display: swap;
+	src: url('./lib/assets/fonts/roboto-flex-latin.woff2') format('woff2');
+	unicode-range:
+		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+		U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 @layer base {
 	a {
 		@apply cursor-pointer;
@@ -82,22 +109,14 @@
 		font-feature-settings:
 			'rlig' 1,
 			'calt' 1;
-		font-family: 'Roboto Flex', serif;
-		font-optical-sizing: auto;
+		font-family:
+			'Roboto Flex',
+			system-ui,
+			-apple-system,
+			'Segoe UI',
+			sans-serif;
 		font-weight: 100;
 		font-style: normal;
-		font-variation-settings:
-			'slnt' 0,
-			'wdth' 100,
-			'GRAD' -72,
-			'XOPQ' 96,
-			'XTRA' 468,
-			'YOPQ' 79,
-			'YTAS' 750,
-			'YTDE' -203,
-			'YTFI' 738,
-			'YTLC' 514,
-			'YTUC' 712;
 	}
 
 	body.dark {

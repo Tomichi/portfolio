@@ -1,7 +1,6 @@
 import type { Config } from 'tailwindcss';
 import typography from '@tailwindcss/typography';
 import forms from '@tailwindcss/forms';
-import containerQueries from '@tailwindcss/container-queries';
 
 const config: Config = {
   content: [
@@ -71,8 +70,7 @@ const config: Config = {
   },
   plugins: [
     typography,
-    forms,
-    containerQueries
+    forms
   ]
 };
 

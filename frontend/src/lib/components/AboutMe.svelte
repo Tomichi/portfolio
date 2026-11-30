@@ -59,7 +59,14 @@
 						<div class="mb-6 space-y-3">
 							<div class="flex items-start gap-4">
 								{#if edu.logo}
-									<img src={edu.logo} alt={edu.institution} class="h-12 w-12 flex-shrink-0" />
+									<img
+										src={edu.logo}
+										alt={edu.institution}
+										width="48"
+										height="48"
+										loading="lazy"
+										class="h-12 w-12 flex-shrink-0"
+									/>
 								{/if}
 								<div>
 									<h4 class="text-lg font-medium">{edu.degree}</h4>

@@ -1,4 +1,8 @@
 <script lang="ts">
+	import photoAvif from '$lib/assets/images/me.avif';
+	import photoWebp from '$lib/assets/images/me.webp';
+	import photoJpg from '$lib/assets/images/me.jpg';
+
 	interface Props {
 		name: string;
 		role: string;
@@ -15,12 +19,19 @@
 	<div class="text-center">
 		<div class="mb-10 flex items-center justify-center md:mb-[40px]">
 			<div class="relative inline-block">
-				<img
-					fetchpriority="high"
-					class="h-[160px] w-[160px] rounded-full border-2 border-muted object-cover transition-transform duration-300 hover:scale-105 hover:cursor-pointer md:h-[350px] md:w-[350px]"
-					src="/me.jpeg"
-					alt={`${name} - Photo`}
-				/>
+				<!-- 700 px source = the largest display size (350 px) on 2x screens -->
+				<picture>
+					<source srcset={photoAvif} type="image/avif" />
+					<source srcset={photoWebp} type="image/webp" />
+					<img
+						fetchpriority="high"
+						width="700"
+						height="700"
+						class="h-[160px] w-[160px] rounded-full border-2 border-muted object-cover transition-transform duration-300 hover:scale-105 hover:cursor-pointer md:h-[350px] md:w-[350px]"
+						src={photoJpg}
+						alt={`${name} - Photo`}
+					/>
+				</picture>
 			</div>
 		</div>
 

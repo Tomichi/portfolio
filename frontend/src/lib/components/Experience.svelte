@@ -29,7 +29,14 @@
 							<div class="flex items-start gap-4 p-6">
 								{#if project.logo}
 									<a href={project.companyUrl} target="_blank" rel="noopener noreferrer">
-										<img src={project.logo} alt={project.company} class="h-12 w-12" />
+										<img
+											src={project.logo}
+											alt={project.company}
+											width="48"
+											height="48"
+											loading="lazy"
+											class="h-12 w-12"
+										/>
 									</a>
 								{/if}
 								<div>

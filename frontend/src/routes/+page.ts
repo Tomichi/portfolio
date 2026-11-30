@@ -9,13 +9,18 @@ import type {
 	Hobby,
 	Project
 } from '$lib/components/types';
+import feiLogo from '$lib/assets/logos/fei.jpeg?no-inline';
+import mediaboardLogo from '$lib/assets/logos/mediaboard.jpeg?no-inline';
+import outfindoLogo from '$lib/assets/logos/outfindo.jpeg?no-inline';
+import sanezooLogo from '$lib/assets/logos/sanezoo.jpeg?no-inline';
+import it4innovationsLogo from '$lib/assets/logos/it4innovations.jpeg?no-inline';
 
 export function load() {
 	const education: Education[] = [
 		{
 			degree: "Master's in Computational Mathematics",
 			institution: 'VSB - Technical University of Ostrava',
-			logo: 'fei_logo.jpeg',
+			logo: feiLogo,
 			period: '2018 - 2020',
 			thesis: {
 				name: 'Graph Theory Tools Used for BEM',
@@ -36,7 +41,7 @@ export function load() {
 		{
 			degree: "Bachelor's in Computational Mathematics",
 			institution: 'VSB - Technical University of Ostrava',
-			logo: 'fei_logo.jpeg',
+			logo: feiLogo,
 			period: '2015 - 2018',
 			thesis: {
 				name: 'Graph labelings',
@@ -139,7 +144,7 @@ export function load() {
 		{
 			company: 'Mediaboard',
 			companyUrl: 'https://mediaboard.com',
-			logo: 'mediaboard_logo.jpeg',
+			logo: mediaboardLogo,
 			position: 'Data engineer',
 			period: '04/2025 - Present',
 			description: 'Working on NLP models for media content',
@@ -149,7 +154,7 @@ export function load() {
 		{
 			company: 'Outfindo',
 			companyUrl: 'https://outfindo.com',
-			logo: 'outfindo_logo.jpeg',
+			logo: outfindoLogo,
 			position: 'Data engineer',
 			period: '08/2021 - 03/2025',
 			description:
@@ -164,7 +169,7 @@ export function load() {
 		{
 			company: 'Sanezoo',
 			companyUrl: 'https://sanezoo.com',
-			logo: 'sanezoo_logo.jpeg',
+			logo: sanezooLogo,
 			position: 'Computer vision engineer',
 			period: '07/2020 - 07/2021',
 			description: 'Computer vision solution for automated bin picking at Sanezoo',
@@ -178,7 +183,7 @@ export function load() {
 		{
 			company: 'IT4Innovations',
 			companyUrl: 'https://www.it4i.cz/',
-			logo: 'it4innovations_logo.jpeg',
+			logo: it4innovationsLogo,
 			position: 'Research engineer',
 			period: '01/2019 - 06/2020',
 			description:
