@@ -1,6 +1,6 @@
-import { browser } from '$app/environment';
-import type { ThemeType } from '$lib/theme/types';
-import { Theme } from '$lib/theme/types';
+import { browser } from '$app/env';
+import type { ThemeType } from '#lib/theme/types.ts';
+import { Theme } from '#lib/theme/types.ts';
 
 export class ThemeDOM {
 	static update(theme: ThemeType): void {

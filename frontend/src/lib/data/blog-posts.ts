@@ -1,4 +1,4 @@
-import robotCover from '$lib/assets/images/robot.webp';
+import robotCover from '#lib/assets/images/robot.webp';
 
 export interface BlogPost {
 	slug: string;

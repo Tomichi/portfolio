@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Sun, Moon } from '@lucide/svelte';
-	import { Theme, type ThemeType } from '$lib/theme';
+	import { Theme, type ThemeType } from '#lib/theme/index.ts';
 
 	interface Props {
 		theme: ThemeType;

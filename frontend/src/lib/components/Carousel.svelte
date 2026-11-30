@@ -1,7 +1,7 @@
 <script lang="ts" generics="T">
 	import type { Snippet } from 'svelte';
-	import RightArrow from '$lib/icons/RightArrow.svelte';
-	import LeftArrow from '$lib/icons/LeftArrow.svelte';
+	import RightArrow from '#lib/icons/RightArrow.svelte';
+	import LeftArrow from '#lib/icons/LeftArrow.svelte';
 
 	interface Props {
 		items: T[];

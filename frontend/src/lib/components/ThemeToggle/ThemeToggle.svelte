@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { useTheme, Theme, type ThemeType } from '$lib/theme';
-	import { clickOutside } from '$lib/actions/clickOutside';
-	import { THEME_LABELS } from '$lib/components/ThemeToggle/constants';
-	import ThemeIcon from '$lib/components/ThemeToggle/ThemeIcon.svelte';
+	import { useTheme, Theme, type ThemeType } from '#lib/theme/index.ts';
+	import { clickOutside } from '#lib/actions/clickOutside.ts';
+	import { THEME_LABELS } from '#lib/components/ThemeToggle/constants.ts';
+	import ThemeIcon from '#lib/components/ThemeToggle/ThemeIcon.svelte';
 
 	const theme = useTheme();
 	let isOpen = $state(false);

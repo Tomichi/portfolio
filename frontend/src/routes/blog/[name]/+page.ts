@@ -1,14 +1,12 @@
 import { error } from '@sveltejs/kit';
 import type { PageLoad } from './$types';
-import { blogPosts } from '$lib/data/blog-posts';
+import { blogPosts } from '#lib/data/blog-posts.ts';
 
 export const load: PageLoad = async ({ params }) => {
 	const post = blogPosts.find((p) => p.slug === params.name);
 
 	if (!post) {
-		throw error(404, {
-			message: 'Blog post not found'
-		});
+		error(404, 'Blog post not found');
 	}
 
 	return {

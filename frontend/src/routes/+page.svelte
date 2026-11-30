@@ -1,10 +1,10 @@
 <script lang="ts">
-	import Hero from '$lib/components/Hero.svelte';
-	import AboutMe from '$lib/components/AboutMe.svelte';
-	import Experience from '$lib/components/Experience.svelte';
-	import Contact from '$lib/components/Contact.svelte';
-	import Seo from '$lib/components/Seo.svelte';
-	import { SITE_URL } from '$lib/site';
+	import Hero from '#lib/components/Hero.svelte';
+	import AboutMe from '#lib/components/AboutMe.svelte';
+	import Experience from '#lib/components/Experience.svelte';
+	import Contact from '#lib/components/Contact.svelte';
+	import Seo from '#lib/components/Seo.svelte';
+	import { SITE_URL } from '#lib/site.ts';
 	import type { PageData } from './$types';
 
 	export let data: PageData;

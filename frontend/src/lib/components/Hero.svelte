@@ -1,7 +1,7 @@
 <script lang="ts">
-	import photoAvif from '$lib/assets/images/me.avif';
-	import photoWebp from '$lib/assets/images/me.webp';
-	import photoJpg from '$lib/assets/images/me.jpg';
+	import photoAvif from '#lib/assets/images/me.avif';
+	import photoWebp from '#lib/assets/images/me.webp';
+	import photoJpg from '#lib/assets/images/me.jpg';
 
 	interface Props {
 		name: string;

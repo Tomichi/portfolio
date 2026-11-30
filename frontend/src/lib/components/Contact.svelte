@@ -1,11 +1,11 @@
 <script lang="ts">
-	import Gmail from '$lib/icons/Gmail.svelte';
-	import GoogleMaps from '$lib/icons/GoogleMaps.svelte';
-	import LinkedIn from '$lib/icons/LinkedIn.svelte';
-	import Github from '$lib/icons/Github.svelte';
-	import Number from '$lib/icons/Number.svelte';
-	import ContactRow from '$lib/components/ContactRow.svelte';
-	import { displayUrl } from '$lib/utils/url';
+	import Gmail from '#lib/icons/Gmail.svelte';
+	import GoogleMaps from '#lib/icons/GoogleMaps.svelte';
+	import LinkedIn from '#lib/icons/LinkedIn.svelte';
+	import Github from '#lib/icons/Github.svelte';
+	import Number from '#lib/icons/Number.svelte';
+	import ContactRow from '#lib/components/ContactRow.svelte';
+	import { displayUrl } from '#lib/utils/url.ts';
 	interface Props {
 		title: string;
 		subtitle: string;

@@ -3,7 +3,7 @@ import { render } from 'svelte/server';
 import HomePage from './+page.svelte';
 import { load as loadHome } from './+page';
 import BlogPostPage from './blog/[name]/+page.svelte';
-import { blogPosts } from '$lib/data/blog-posts';
+import { blogPosts } from '#lib/data/blog-posts.ts';
 
 const meta = (head: string, attr: 'name' | 'property', key: string) =>
 	head.match(new RegExp(`<meta ${attr}="${key}" content="([^"]*)"`))?.[1];

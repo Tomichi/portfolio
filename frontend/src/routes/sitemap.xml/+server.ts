@@ -1,6 +1,6 @@
 import type { RequestHandler } from './$types';
-import { blogPosts } from '$lib/data/blog-posts';
-import { SITE_URL } from '$lib/site';
+import { blogPosts } from '#lib/data/blog-posts.ts';
+import { SITE_URL } from '#lib/site.ts';
 
 export const prerender = true;
 

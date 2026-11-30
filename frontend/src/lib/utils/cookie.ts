@@ -1,4 +1,4 @@
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 
 export class CookieManager {
 	static set(name: string, value: string, days: number = 365): void {

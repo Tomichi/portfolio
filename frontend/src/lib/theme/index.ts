@@ -1,3 +1,3 @@
-export { Theme, type ThemeType } from '$lib/theme/types';
-export { useTheme } from '$lib/theme/hooks';
-export { themeStore } from '$lib/theme/store';
+export { Theme, type ThemeType } from '#lib/theme/types.ts';
+export { useTheme } from '#lib/theme/hooks.ts';
+export { themeStore } from '#lib/theme/store.ts';

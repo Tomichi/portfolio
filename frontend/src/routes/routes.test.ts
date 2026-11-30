@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { blogPosts } from '$lib/data/blog-posts';
+import { blogPosts } from '#lib/data/blog-posts.ts';
 import { load as loadBlogPost } from './blog/[name]/+page';
 import { GET as getSitemap } from './sitemap.xml/+server';
 import { GET as getHealth } from './health/+server';

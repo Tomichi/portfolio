@@ -1,4 +1,4 @@
-import { themeStore } from '$lib/theme/store';
+import { themeStore } from '#lib/theme/store.ts';
 
 export function useTheme() {
 	return {

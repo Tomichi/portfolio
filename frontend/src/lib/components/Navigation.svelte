@@ -1,8 +1,8 @@
 <script lang="ts">
-	import ThemeToggle from '$lib/components/ThemeToggle/ThemeToggle.svelte';
-	import NavLink from '$lib/components/NavLink.svelte';
-	import { scrollToSection } from '$lib/stores/scroll';
-	import { page } from '$app/stores';
+	import ThemeToggle from '#lib/components/ThemeToggle/ThemeToggle.svelte';
+	import NavLink from '#lib/components/NavLink.svelte';
+	import { scrollToSection } from '#lib/stores/scroll.ts';
+	import { page } from '$app/state';
 
 	const navLinks = [
 		{ href: '/#about', label: 'About' },
@@ -14,7 +14,7 @@
 	function handleNavClick(event: MouseEvent, href: string) {
 		if (href.startsWith('/#')) {
 			event.preventDefault();
-			const isOnBlogRoute = $page.url.pathname.startsWith('/blog');
+			const isOnBlogRoute = page.url.pathname.startsWith('/blog');
 
 			if (isOnBlogRoute) {
 				window.location.href = href;

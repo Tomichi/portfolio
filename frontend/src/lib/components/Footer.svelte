@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Github from '$lib/icons/Github.svelte';
+	import Github from '#lib/icons/Github.svelte';
 	const currentYear = new Date().getFullYear();
 
 	const githubProjects = [

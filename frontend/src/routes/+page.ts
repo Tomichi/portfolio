@@ -8,12 +8,12 @@ import type {
 	Language,
 	Hobby,
 	Project
-} from '$lib/components/types';
-import feiLogo from '$lib/assets/logos/fei.jpeg?no-inline';
-import mediaboardLogo from '$lib/assets/logos/mediaboard.jpeg?no-inline';
-import outfindoLogo from '$lib/assets/logos/outfindo.jpeg?no-inline';
-import sanezooLogo from '$lib/assets/logos/sanezoo.jpeg?no-inline';
-import it4innovationsLogo from '$lib/assets/logos/it4innovations.jpeg?no-inline';
+} from '#lib/components/types.ts';
+import feiLogo from '#lib/assets/logos/fei.jpeg?no-inline';
+import mediaboardLogo from '#lib/assets/logos/mediaboard.jpeg?no-inline';
+import outfindoLogo from '#lib/assets/logos/outfindo.jpeg?no-inline';
+import sanezooLogo from '#lib/assets/logos/sanezoo.jpeg?no-inline';
+import it4innovationsLogo from '#lib/assets/logos/it4innovations.jpeg?no-inline';
 
 export function load() {
 	const education: Education[] = [

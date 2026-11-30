@@ -1,9 +1,9 @@
 import { writable, type Writable } from 'svelte/store';
-import { browser } from '$app/environment';
-import { Theme, type ThemeType } from '$lib/theme/types';
-import { CookieManager } from '$lib/utils/cookie';
-import { ThemeDOM } from '$lib/theme/dom';
-import { THEME_COOKIE_NAME } from '$lib/theme/constants';
+import { browser } from '$app/env';
+import { Theme, type ThemeType } from '#lib/theme/types.ts';
+import { CookieManager } from '#lib/utils/cookie.ts';
+import { ThemeDOM } from '#lib/theme/dom.ts';
+import { THEME_COOKIE_NAME } from '#lib/theme/constants.ts';
 
 class ThemeStore {
 	private store: Writable<ThemeType>;

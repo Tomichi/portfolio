@@ -1,6 +1,6 @@
 <script lang="ts">
-	import Navigation from '$lib/components/Navigation.svelte';
-	import Footer from '$lib/components/Footer.svelte';
+	import Navigation from '#lib/components/Navigation.svelte';
+	import Footer from '#lib/components/Footer.svelte';
 	import '../app.css';
 
 	let { children } = $props();
