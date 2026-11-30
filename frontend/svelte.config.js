@@ -1,22 +1,38 @@
-import adapter from "@sveltejs/adapter-node";
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import adapter from '@sveltejs/adapter-node';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
+
+// SvelteKit hashes its own inline scripts for the CSP; the theme script in app.html is ours,
+// so hash it here (from the file itself, so the CSP can't go stale when the script changes).
+const appHtml = readFileSync(new URL('./src/app.html', import.meta.url), 'utf8');
+const themeScript = appHtml.match(/<script>([\s\S]*?)<\/script>/)?.[1];
+if (!themeScript) throw new Error('Theme init script not found in src/app.html');
+const themeScriptHash = `sha256-${createHash('sha256').update(themeScript).digest('base64')}`;
 
 /** @type {import('@sveltejs/kit').Config} */
 const config = {
-	// Consult https://svelte.dev/docs/kit/integrations
-	// for more information about preprocessors
 	preprocess: vitePreprocess(),
 
 	kit: {
-		// adapter-auto only supports some environments, see https://svelte.dev/docs/kit/adapter-auto for a list.
-		// If your environment is not supported, or you settled on a specific environment, switch out the adapter.
-		// See https://svelte.dev/docs/kit/adapters for more information about adapters.
-		adapter: adapter({
-			compress: true
-		}),
-	},
-	prerender: {
-		entries: ['*']
+		adapter: adapter(),
+		csp: {
+			// Hashes work for both prerendered pages (sent as <meta>) and server-rendered ones.
+			mode: 'hash',
+			directives: {
+				'default-src': ['self'],
+				'script-src': ['self', themeScriptHash],
+				// app.html uses a style attribute (display: contents)
+				'style-src': ['self', 'unsafe-inline'],
+				'img-src': ['self', 'data:'],
+				'font-src': ['self'],
+				'connect-src': ['self'],
+				'object-src': ['none'],
+				'base-uri': ['self'],
+				'form-action': ['self']
+				// frame-ancestors is ignored in <meta>; X-Frame-Options comes from Traefik instead
+			}
+		}
 	}
 };
 
