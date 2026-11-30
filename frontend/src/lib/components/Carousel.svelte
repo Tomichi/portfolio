@@ -41,11 +41,13 @@
 	}
 </script>
 
-<div class="relative">
+<!-- Arrows sit in the wrapper's own padding so they never stick out of the viewport;
+     below lg the cards are stacked and the pagination dots are enough. -->
+<div class="relative {items.length > itemsPerPage ? 'lg:px-12' : ''}">
 	{#if items.length > itemsPerPage}
 		<!-- Left Arrow -->
 		<button
-			class="absolute -left-12 top-1/2 -translate-y-1/2 transform opacity-100 transition-all duration-200 ease-in-out disabled:pointer-events-none disabled:opacity-30"
+			class="absolute left-0 top-1/2 hidden lg:block -translate-y-1/2 transform opacity-100 transition-all duration-200 ease-in-out disabled:pointer-events-none disabled:opacity-30"
 			onclick={prevSlide}
 			disabled={!canGoPrev}
 			aria-label="Previous page"
@@ -55,7 +57,7 @@
 
 		<!-- Right Arrow -->
 		<button
-			class="absolute -right-12 top-1/2 -translate-y-1/2 transform opacity-100 transition-all duration-200 ease-in-out disabled:pointer-events-none disabled:opacity-30"
+			class="absolute right-0 top-1/2 hidden lg:block -translate-y-1/2 transform opacity-100 transition-all duration-200 ease-in-out disabled:pointer-events-none disabled:opacity-30"
 			onclick={nextSlide}
 			disabled={!canGoNext}
 			aria-label="Next page"

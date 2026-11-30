@@ -16,8 +16,20 @@
 		icoNumber: string;
 		billingAddress: string;
 	}
-	let { title, subtitle, email, location, availability, linkedInLink, githubLink, icoNumber, billingAddress }: Props =
-		$props();
+	let {
+		title,
+		subtitle,
+		email,
+		location,
+		availability,
+		linkedInLink,
+		githubLink,
+		icoNumber,
+		billingAddress
+	}: Props = $props();
+
+	// "https://www.linkedin.com/in/x/" -> "linkedin.com/in/x"
+	const displayUrl = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 </script>
 
 <section id="contact" class="bg-muted/80 py-20">
@@ -32,35 +44,47 @@
 			<div class="rounded-lg border border-border bg-card p-5 shadow-lg">
 				<div class="grid gap-3">
 					<ContactRow href="mailto:{email}" value={email}>
-						<Gmail class="h-5 w-5 text-primary transition-all duration-300 group-hover:text-primary/90" />
+						<Gmail
+							class="h-5 w-5 text-primary transition-all duration-300 group-hover:text-primary/90"
+						/>
 						<h3 class="text-lg font-medium">Email</h3>
 					</ContactRow>
-					<ContactRow href={linkedInLink} value={linkedInLink}>
-						<LinkedIn class="h-5 w-5 text-primary transition-all duration-300 group-hover:text-primary/90" />
+					<ContactRow href={linkedInLink} value={displayUrl(linkedInLink)}>
+						<LinkedIn
+							class="h-5 w-5 text-primary transition-all duration-300 group-hover:text-primary/90"
+						/>
 						<h3 class="text-lg font-medium">LinkedIn</h3>
 					</ContactRow>
-					<ContactRow href={githubLink} value={githubLink}>
-						<Github class="h-5 w-5 text-primary transition-all duration-300 group-hover:text-primary/90" />
+					<ContactRow href={githubLink} value={displayUrl(githubLink)}>
+						<Github
+							class="h-5 w-5 text-primary transition-all duration-300 group-hover:text-primary/90"
+						/>
 						<h3 class="text-lg font-medium">Github</h3>
 					</ContactRow>
 					<ContactRow value={location}>
-						<GoogleMaps class="h-5 w-5 text-primary transition-all duration-300 group-hover:text-primary/90" />
+						<GoogleMaps
+							class="h-5 w-5 text-primary transition-all duration-300 group-hover:text-primary/90"
+						/>
 						<h3 class="text-lg font-medium">Location</h3>
 					</ContactRow>
 					<ContactRow value={billingAddress}>
-						<GoogleMaps class="h-5 w-5 text-primary transition-all duration-300 group-hover:text-primary/90" />
+						<GoogleMaps
+							class="h-5 w-5 text-primary transition-all duration-300 group-hover:text-primary/90"
+						/>
 						<h3 class="text-lg font-medium">Billing address</h3>
 					</ContactRow>
 					<ContactRow value={icoNumber}>
-						<Number class="h-5 w-5 text-primary transition-all duration-300 group-hover:text-primary/90" />
+						<Number
+							class="h-5 w-5 text-primary transition-all duration-300 group-hover:text-primary/90"
+						/>
 						<h3 class="text-lg font-medium">IČO</h3>
 					</ContactRow>
 
 					<div class="mt-2 flex items-center justify-center">
 						<span
-							class="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary ring-1 ring-primary/20"
+							class="inline-flex max-w-full items-center gap-1.5 rounded-full bg-primary/10 px-4 py-1.5 text-center text-sm font-medium text-primary ring-1 ring-primary/20"
 						>
-							<span class="relative flex h-2 w-2">
+							<span class="relative flex h-2 w-2 shrink-0">
 								<span
 									class="absolute inline-flex h-full w-full animate-ping rounded-full bg-yellow-500 opacity-75"
 								></span>
@@ -69,8 +93,6 @@
 							{availability}
 						</span>
 					</div>
-
-					
 				</div>
 			</div>
 		</div>

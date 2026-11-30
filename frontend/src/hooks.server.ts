@@ -1,17 +1,13 @@
+import { dev } from '$app/environment';
 import type { Handle } from '@sveltejs/kit';
 
 export const handle: Handle = async ({ event, resolve }) => {
-	try {
-		const response = await resolve(event, {
-			transformPageChunk: ({ html }) => html
-		});
+	const response = await resolve(event);
 
-		if (import.meta.env.NODE_ENV === 'production') {
-			response.headers.set('Cache-Control', 'max-age=3600');
-		}
-
-		return response;
-	} catch (error) {
-		return new Response('Custom error page', { status: 404 });
+	// Errors are left to SvelteKit's own error handling and are not cached.
+	if (!dev && response.ok) {
+		response.headers.set('Cache-Control', 'max-age=3600');
 	}
+
+	return response;
 };

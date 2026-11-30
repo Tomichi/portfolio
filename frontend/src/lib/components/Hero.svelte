@@ -16,8 +16,7 @@
 		<div class="mb-10 flex items-center justify-center md:mb-[40px]">
 			<div class="relative inline-block">
 				<img
-					loading="lazy"
-					decoding="async"
+					fetchpriority="high"
 					class="h-[160px] w-[160px] rounded-full border-2 border-muted object-cover transition-transform duration-300 hover:scale-105 hover:cursor-pointer md:h-[350px] md:w-[350px]"
 					src="/me.jpeg"
 					alt={`${name} - Photo`}

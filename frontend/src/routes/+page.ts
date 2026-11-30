@@ -210,7 +210,7 @@ export function load() {
 			contact: {
 				email: 'contact@tomas-michna.com',
 				location: 'Prague, Czech Republic',
-				availability: 'Temporary unavailable for challenging opportunities',
+				availability: 'Temporarily unavailable for challenging opportunities',
 				linkedInLink: 'https://www.linkedin.com/in/tomáš-michna-69760290/',
 				githubLink: 'https://github.com/tomichi',
 				icoNumber: '02090121',
