@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from '$lib/components/Seo.svelte';
 	import type { PageData } from './$types';
 
 	interface Props {
@@ -8,10 +9,14 @@
 	let { data }: Props = $props();
 </script>
 
-<svelte:head>
-	<title>{data.post.title} - Tomáš Michna Blog</title>
-	<meta name="description" content={data.post.excerpt} />
-</svelte:head>
+<Seo
+	title="{data.post.title} - Tomáš Michna Blog"
+	description={data.post.excerpt}
+	path="/blog/{data.post.slug}"
+	image={data.post.coverImage}
+	type="article"
+	publishedTime={data.post.date}
+/>
 
 <article class="container mx-auto min-h-screen px-4 py-20" lang="en">
 	<!-- Header -->

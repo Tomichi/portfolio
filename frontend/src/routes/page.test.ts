@@ -1,12 +1,44 @@
 import { describe, expect, it } from 'vitest';
 import { render } from 'svelte/server';
-import Page from './+page.svelte';
-import { load } from './+page';
+import HomePage from './+page.svelte';
+import { load as loadHome } from './+page';
+import BlogPostPage from './blog/[name]/+page.svelte';
+import { blogPosts } from '$lib/data/blog-posts';
 
-describe('home page', () => {
+const meta = (head: string, attr: 'name' | 'property', key: string) =>
+	head.match(new RegExp(`<meta ${attr}="${key}" content="([^"]*)"`))?.[1];
+
+describe('home page head', () => {
+	const { head } = render(HomePage, { props: { data: loadHome() } as never });
+
 	it('has a title and a meta description', () => {
-		const { head } = render(Page, { props: { data: load() } as never });
 		expect(head).toContain('<title>Tomáš Michna – Data engineer / R&amp;D</title>');
-		expect(head).toMatch(/<meta name="description" content="[^"]+"/);
+		expect(meta(head, 'name', 'description')).toBeTruthy();
+	});
+
+	it('has a canonical URL and link preview tags', () => {
+		expect(head).toContain('<link rel="canonical" href="https://tomas-michna.com/"');
+		expect(meta(head, 'property', 'og:url')).toBe('https://tomas-michna.com/');
+		expect(meta(head, 'property', 'og:image')).toBe('https://tomas-michna.com/og-image.jpg');
+		expect(meta(head, 'name', 'twitter:card')).toBe('summary_large_image');
+	});
+
+	it('describes the person as JSON-LD', () => {
+		const json = head.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)?.[1];
+		const person = JSON.parse(json ?? 'null');
+		expect(person).toMatchObject({ '@type': 'Person', name: 'Tomáš Michna' });
+		expect(person.sameAs).toHaveLength(2);
+	});
+});
+
+describe('blog post head', () => {
+	const post = blogPosts[0];
+	const { head } = render(BlogPostPage, { props: { data: { post } } as never });
+
+	it('is an article with an absolute canonical URL and cover image', () => {
+		expect(meta(head, 'property', 'og:type')).toBe('article');
+		expect(meta(head, 'property', 'og:url')).toBe(`https://tomas-michna.com/blog/${post.slug}`);
+		expect(meta(head, 'property', 'og:image')).toMatch(/^https:\/\/tomas-michna\.com\//);
+		expect(meta(head, 'property', 'article:published_time')).toBe(post.date);
 	});
 });
