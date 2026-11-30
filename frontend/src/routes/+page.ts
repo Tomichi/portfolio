@@ -142,12 +142,9 @@ export function load() {
 			logo: 'mediaboard_logo.jpeg',
 			position: 'Data engineer',
 			period: '04/2025 - Present',
-			description:
-				'Working on NLP models for media content',
+			description: 'Working on NLP models for media content',
 			technologies: ['Python', 'Django'],
-			highlights: [
-				'Working on NLP tasks',
-			]
+			highlights: ['Working on NLP tasks']
 		},
 		{
 			company: 'Outfindo',

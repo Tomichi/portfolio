@@ -69,20 +69,31 @@
 								</div>
 							</div>
 
-							
-								<div class="text-sm">
-									{#if edu.thesis}
-									<a href={edu.thesis.url} class="text-primary hover:underline" target="_blank" rel="noopener noreferrer">{edu.thesis.name}</a> • 
+							<div class="text-sm">
+								{#if edu.thesis}
+									<a
+										href={edu.thesis.url}
+										class="text-primary hover:underline"
+										target="_blank"
+										rel="noopener noreferrer">{edu.thesis.name}</a
+									> •
+								{/if}
+								{#each edu.awards as award, i}
+									{#if i > 0}
+										•
 									{/if}
-									{#each edu.awards as award, i}
-										{#if i > 0} • {/if}
-										{#if award.url}
-											<a href={award.url} class="inline text-sm text-primary hover:underline" target="_blank" rel="noopener noreferrer">{award.name}</a>
-										{:else}
-											<span class="text-sm text-primary">{award.name}</span>
-										{/if}
-									{/each}
-								</div>
+									{#if award.url}
+										<a
+											href={award.url}
+											class="inline text-sm text-primary hover:underline"
+											target="_blank"
+											rel="noopener noreferrer">{award.name}</a
+										>
+									{:else}
+										<span class="text-sm text-primary">{award.name}</span>
+									{/if}
+								{/each}
+							</div>
 							<p class="text-sm text-muted-foreground">
 								{edu.description}
 							</p>
@@ -162,7 +173,7 @@
 					<div class="space-y-3">
 						{#each languages as lang}
 							<div class="flex items-center justify-between">
-								<span class="font-medium">{lang.emoji} {lang.name}</span> 
+								<span class="font-medium">{lang.emoji} {lang.name}</span>
 								<div class="text-sm">
 									<span class="text-primary">{lang.level}</span>
 								</div>

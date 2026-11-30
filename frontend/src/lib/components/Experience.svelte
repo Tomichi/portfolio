@@ -23,7 +23,9 @@
 			{#snippet children(visibleItems)}
 				<div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
 					{#each visibleItems as project (project.company)}
-						<div class="overflow-hidden rounded-lg border border-border bg-card shadow-sm transition-all duration-300">
+						<div
+							class="overflow-hidden rounded-lg border border-border bg-card shadow-sm transition-all duration-300"
+						>
 							<div class="flex items-start gap-4 p-6">
 								{#if project.logo}
 									<a href={project.companyUrl} target="_blank" rel="noopener noreferrer">

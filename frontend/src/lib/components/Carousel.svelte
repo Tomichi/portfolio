@@ -47,7 +47,7 @@
 	{#if items.length > itemsPerPage}
 		<!-- Left Arrow -->
 		<button
-			class="absolute left-0 top-1/2 hidden lg:block -translate-y-1/2 transform opacity-100 transition-all duration-200 ease-in-out disabled:pointer-events-none disabled:opacity-30"
+			class="absolute left-0 top-1/2 hidden -translate-y-1/2 transform opacity-100 transition-all duration-200 ease-in-out disabled:pointer-events-none disabled:opacity-30 lg:block"
 			onclick={prevSlide}
 			disabled={!canGoPrev}
 			aria-label="Previous page"
@@ -57,7 +57,7 @@
 
 		<!-- Right Arrow -->
 		<button
-			class="absolute right-0 top-1/2 hidden lg:block -translate-y-1/2 transform opacity-100 transition-all duration-200 ease-in-out disabled:pointer-events-none disabled:opacity-30"
+			class="absolute right-0 top-1/2 hidden -translate-y-1/2 transform opacity-100 transition-all duration-200 ease-in-out disabled:pointer-events-none disabled:opacity-30 lg:block"
 			onclick={nextSlide}
 			disabled={!canGoNext}
 			aria-label="Next page"
@@ -75,11 +75,13 @@
 		<div class="mt-8 flex justify-center gap-2">
 			{#each Array(maxIndex + 1) as _, index}
 				<button
-					class="h-2 w-2 rounded-full transition-all duration-200 {currentIndex === index ? 'bg-primary' : 'bg-primary/30'}"
+					class="h-2 w-2 rounded-full transition-all duration-200 {currentIndex === index
+						? 'bg-primary'
+						: 'bg-primary/30'}"
 					onclick={() => goToPage(index)}
 					aria-label="Go to page {index + 1}"
 				></button>
 			{/each}
 		</div>
 	{/if}
-</div> 
+</div>
