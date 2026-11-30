@@ -19,9 +19,7 @@
 	<!-- Header -->
 	<div class="mx-auto mb-16 max-w-3xl text-center">
 		<h1 class="mb-4 text-4xl font-bold text-foreground md:text-6xl">Blog Posts</h1>
-		<div
-			class="mx-auto mb-8 h-1 w-24 rounded-full bg-gradient-to-r from-primary to-primary/50"
-		></div>
+		<div class="mx-auto mb-8 h-1 w-24 rounded-full bg-linear-to-r from-primary to-primary/50"></div>
 		<p class="text-xl text-muted-foreground">Personal posts about my journey.</p>
 	</div>
 
@@ -29,11 +27,11 @@
 	<div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
 		{#each data.posts as post (post.slug)}
 			<article
-				class="group relative flex flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-all duration-300 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/5"
+				class="group relative flex flex-col overflow-hidden rounded-xl border border-border bg-card shadow-xs transition-all duration-300 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/5"
 			>
 				<a href={`/blog/${post.slug}`} class="flex h-full flex-col">
 					{#if post.coverImage}
-						<div class="relative aspect-[16/10] w-full overflow-hidden">
+						<div class="relative aspect-16/10 w-full overflow-hidden">
 							<img
 								src={post.coverImage}
 								alt={post.title}
@@ -45,7 +43,7 @@
 								<div class="absolute bottom-4 left-4 flex flex-wrap gap-2">
 									{#each post.tags as tag (tag)}
 										<span
-											class="rounded-full bg-background/80 px-3 py-1 text-xs font-medium text-foreground backdrop-blur-sm"
+											class="rounded-full bg-background/80 px-3 py-1 text-xs font-medium text-foreground backdrop-blur-xs"
 										>
 											{tag}
 										</span>

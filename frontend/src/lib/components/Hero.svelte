@@ -47,7 +47,7 @@
 			href={buttonHref}
 			class="inline-block rounded-lg bg-primary px-8 py-3 text-primary-foreground
                    transition-all duration-300 hover:scale-105 hover:opacity-90
-                   focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2
+                   focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:outline-hidden
                    dark:focus:ring-offset-background"
 		>
 			{buttonText}

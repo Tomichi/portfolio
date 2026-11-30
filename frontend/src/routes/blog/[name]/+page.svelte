@@ -22,7 +22,7 @@
 	<!-- Header -->
 	<header class="mx-auto mb-16 max-w-4xl text-center">
 		<h1
-			class="mb-6 bg-gradient-to-r from-foreground to-foreground/80 bg-clip-text text-4xl font-bold text-transparent md:text-6xl"
+			class="mb-6 bg-linear-to-r from-foreground to-foreground/80 bg-clip-text text-4xl font-bold text-transparent md:text-6xl"
 		>
 			{data.post.title}
 		</h1>
@@ -38,8 +38,8 @@
 			<span>{data.post.readingTime} min read</span>
 		</div>
 		{#if data.post.coverImage}
-			<div class="relative mb-12 aspect-[21/9] w-full overflow-hidden rounded-xl shadow-xl">
-				<div class="absolute inset-0 bg-gradient-to-t from-background/20 to-transparent"></div>
+			<div class="relative mb-12 aspect-21/9 w-full overflow-hidden rounded-xl shadow-xl">
+				<div class="absolute inset-0 bg-linear-to-t from-background/20 to-transparent"></div>
 				<img
 					src={data.post.coverImage}
 					alt={`Cover image for ${data.post.title}`}
@@ -52,7 +52,7 @@
 
 	<!-- Content -->
 	<div
-		class="prose prose-lg mx-auto max-w-3xl dark:prose-invert prose-headings:font-bold prose-a:text-primary prose-a:no-underline prose-a:transition-colors hover:prose-a:text-primary/80 prose-pre:rounded-lg prose-img:rounded-lg"
+		class="mx-auto prose prose-lg max-w-3xl dark:prose-invert prose-headings:font-bold prose-a:text-primary prose-a:no-underline prose-a:transition-colors hover:prose-a:text-primary/80 prose-pre:rounded-lg prose-img:rounded-lg"
 	>
 		<!-- Post content is our own HTML from $lib/data/blog-posts.ts, not user input -->
 		<!-- eslint-disable-next-line svelte/no-at-html-tags -->

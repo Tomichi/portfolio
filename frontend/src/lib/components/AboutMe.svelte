@@ -46,14 +46,14 @@
 			<!-- Left Column -->
 			<div class="space-y-6">
 				<!-- Professional Summary -->
-				<div class="rounded-lg border border-border bg-card p-6 shadow-sm">
+				<div class="rounded-lg border border-border bg-card p-6 shadow-xs">
 					<h3 class="mb-4 text-xl font-semibold">Professional summary</h3>
 					<p class="leading-relaxed text-muted-foreground">
 						{professionalSummary}
 					</p>
 				</div>
 
-				<div class="rounded-lg border border-border bg-card p-6 shadow-sm">
+				<div class="rounded-lg border border-border bg-card p-6 shadow-xs">
 					<h3 class="mb-4 text-xl font-semibold">Education</h3>
 					{#each education as edu (edu.degree)}
 						<div class="mb-6 space-y-3">
@@ -65,7 +65,7 @@
 										width="48"
 										height="48"
 										loading="lazy"
-										class="h-12 w-12 flex-shrink-0"
+										class="h-12 w-12 shrink-0"
 									/>
 								{/if}
 								<div>
@@ -104,7 +104,7 @@
 				</div>
 
 				<!-- Certifications -->
-				<div class="rounded-lg border border-border bg-card p-6 shadow-sm">
+				<div class="rounded-lg border border-border bg-card p-6 shadow-xs">
 					<h3 class="mb-4 text-xl font-semibold">Professional certifications</h3>
 					<div class="space-y-6">
 						{#each certifications as cert (cert.issuer)}
@@ -126,7 +126,7 @@
 				</div>
 
 				<!-- Hobbies & Interests -->
-				<div class="rounded-lg border border-border bg-card p-6 shadow-sm">
+				<div class="rounded-lg border border-border bg-card p-6 shadow-xs">
 					<h3 class="mb-4 text-xl font-semibold">Hobbies & interests</h3>
 					<div class="space-y-4">
 						{#each hobbies as hobby (hobby.name)}
@@ -144,7 +144,7 @@
 			<!-- Right Column -->
 			<div class="space-y-6">
 				{#each skills as { category, items } (category)}
-					<div class="rounded-lg border border-border bg-card p-6 shadow-sm">
+					<div class="rounded-lg border border-border bg-card p-6 shadow-xs">
 						<h3 class="mb-4 text-xl font-semibold">{category}</h3>
 						<div class="flex flex-wrap gap-2">
 							{#each items as skill (skill)}
@@ -157,7 +157,7 @@
 				{/each}
 
 				<!-- Achievements -->
-				<div class="rounded-lg border border-border bg-card p-6 shadow-sm">
+				<div class="rounded-lg border border-border bg-card p-6 shadow-xs">
 					<h3 class="mb-4 text-xl font-semibold">Additional achievements</h3>
 					<ul class="space-y-3 text-muted-foreground">
 						{#each achievements as achievement (achievement.text)}
@@ -170,7 +170,7 @@
 				</div>
 
 				<!-- Languages -->
-				<div class="rounded-lg border border-border bg-card p-6 shadow-sm">
+				<div class="rounded-lg border border-border bg-card p-6 shadow-xs">
 					<h3 class="mb-4 text-xl font-semibold">Languages</h3>
 					<div class="space-y-3">
 						{#each languages as lang (lang.name)}

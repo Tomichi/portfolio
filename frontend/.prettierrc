@@ -3,16 +3,20 @@
 	"singleQuote": true,
 	"trailingComma": "none",
 	"printWidth": 100,
-	"plugins": ["prettier-plugin-svelte", "prettier-plugin-tailwindcss"],
+	"plugins": [
+		"prettier-plugin-svelte",
+		"prettier-plugin-tailwindcss"
+	],
 	"overrides": [
-	  {
-		"files": "*.svelte",
-		"options": {
-		  "parser": "svelte"
+		{
+			"files": "*.svelte",
+			"options": {
+				"parser": "svelte"
+			}
 		}
-	  }
 	],
 	"semi": true,
 	"svelteSortOrder": "options-scripts-markup-styles",
-	"svelteIndentScriptAndStyle": true
-  }
+	"svelteIndentScriptAndStyle": true,
+	"tailwindStylesheet": "./src/app.css"
+}

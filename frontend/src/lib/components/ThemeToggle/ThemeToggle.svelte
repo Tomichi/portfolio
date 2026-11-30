@@ -34,7 +34,7 @@
 	{#if isOpen}
 		<div
 			class="absolute right-0 z-50 mt-2 w-32 origin-top-right rounded-md
-                   bg-popover shadow-lg ring-1 ring-black/5 focus:outline-none"
+                   bg-popover shadow-lg ring-1 ring-black/5 focus:outline-hidden"
 			role="menu"
 		>
 			<div class="py-1">

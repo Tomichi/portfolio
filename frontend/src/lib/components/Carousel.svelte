@@ -47,7 +47,7 @@
 	{#if items.length > itemsPerPage}
 		<!-- Left Arrow -->
 		<button
-			class="absolute left-0 top-1/2 hidden -translate-y-1/2 transform opacity-100 transition-all duration-200 ease-in-out disabled:pointer-events-none disabled:opacity-30 lg:block"
+			class="absolute top-1/2 left-0 hidden -translate-y-1/2 transform opacity-100 transition-all duration-200 ease-in-out disabled:pointer-events-none disabled:opacity-30 lg:block"
 			onclick={prevSlide}
 			disabled={!canGoPrev}
 			aria-label="Previous page"
@@ -57,7 +57,7 @@
 
 		<!-- Right Arrow -->
 		<button
-			class="absolute right-0 top-1/2 hidden -translate-y-1/2 transform opacity-100 transition-all duration-200 ease-in-out disabled:pointer-events-none disabled:opacity-30 lg:block"
+			class="absolute top-1/2 right-0 hidden -translate-y-1/2 transform opacity-100 transition-all duration-200 ease-in-out disabled:pointer-events-none disabled:opacity-30 lg:block"
 			onclick={nextSlide}
 			disabled={!canGoNext}
 			aria-label="Next page"

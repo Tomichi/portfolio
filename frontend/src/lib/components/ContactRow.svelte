@@ -13,7 +13,7 @@
 	const rowClass =
 		'group flex flex-col gap-1 rounded-md border border-transparent p-2.5 transition-colors duration-200 hover:border-primary/20 hover:bg-primary/5 sm:flex-row sm:items-center sm:justify-between sm:gap-4';
 	// Long values (URLs, addresses) wrap instead of overflowing the card on narrow screens.
-	const valueClass = 'min-w-0 text-base [overflow-wrap:anywhere] sm:text-right';
+	const valueClass = 'min-w-0 text-base wrap-anywhere sm:text-right';
 </script>
 
 {#if href}
