@@ -9,9 +9,8 @@ export class CookieManager {
 
 	static get(name: string): string | undefined {
 		if (!browser) return undefined;
-		return document.cookie
-			.split('; ')
-			.find((row) => row.startsWith(name))
-			?.split('=')[1];
+		// Match "name=" exactly, so "theme" does not pick up "theme-preference".
+		const row = document.cookie.split('; ').find((row) => row.startsWith(`${name}=`));
+		return row?.slice(name.length + 1);
 	}
 }

@@ -11,7 +11,6 @@
 <svelte:head>
 	<title>{data.post.title} - Tomáš Michna Blog</title>
 	<meta name="description" content={data.post.excerpt} />
-	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 </svelte:head>
 
 <article class="container mx-auto min-h-screen px-4 py-20" lang="en">

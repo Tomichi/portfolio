@@ -85,10 +85,11 @@
 										rel="noopener noreferrer"
 									>
 										{edu.thesis.name}
-									</a> •
+									</a>
 								{/if}
 								{#each edu.awards as award, i (award.name)}
-									{#if i > 0}
+									<!-- Separator only between items, never trailing -->
+									{#if edu.thesis || i > 0}
 										•
 									{/if}
 									{#if award.url}

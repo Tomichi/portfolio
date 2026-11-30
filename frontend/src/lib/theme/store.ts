@@ -3,10 +3,10 @@ import { browser } from '$app/environment';
 import { Theme, type ThemeType } from '$lib/theme/types';
 import { CookieManager } from '$lib/utils/cookie';
 import { ThemeDOM } from '$lib/theme/dom';
+import { THEME_COOKIE_NAME } from '$lib/theme/constants';
 
 class ThemeStore {
 	private store: Writable<ThemeType>;
-	private readonly cookieName = 'theme-preference';
 
 	constructor() {
 		this.store = writable<ThemeType>(Theme.LIGHT);
@@ -16,23 +16,30 @@ class ThemeStore {
 	}
 
 	private initialize(): void {
-		const savedTheme = CookieManager.get(this.cookieName) as ThemeType | undefined;
+		const savedTheme = CookieManager.get(THEME_COOKIE_NAME) as ThemeType | undefined;
 		const initialTheme =
 			savedTheme && Object.values(Theme).includes(savedTheme)
 				? savedTheme
 				: ThemeDOM.getSystemPreference();
 
-		this.setTheme(initialTheme);
+		// Only apply it: the system preference must not be saved as if the user had chosen it,
+		// otherwise later changes of the OS theme would be ignored.
+		this.apply(initialTheme);
 	}
 
+	/** Explicit choice from the theme toggle; remembered in a cookie. */
 	public setTheme(theme: ThemeType): void {
+		this.apply(theme);
+		CookieManager.set(THEME_COOKIE_NAME, theme);
+	}
+
+	private apply(theme: ThemeType): void {
 		if (!Object.values(Theme).includes(theme)) {
 			throw new Error(`Invalid theme: ${theme}`);
 		}
 
 		this.store.set(theme);
 		ThemeDOM.update(theme);
-		CookieManager.set(this.cookieName, theme);
 	}
 
 	public subscribe(run: (value: ThemeType) => void) {
