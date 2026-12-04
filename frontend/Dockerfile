@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM node:24-alpine AS builder
+FROM node:26-alpine AS builder
 
 WORKDIR /app
 
@@ -20,7 +20,7 @@ RUN pnpm build
 
 # adapter-node bundles everything the server needs into build/,
 # so the runtime image needs no node_modules at all.
-FROM node:24-alpine
+FROM node:26-alpine
 
 WORKDIR /app
 
