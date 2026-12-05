@@ -1,9 +1,10 @@
 <script lang="ts">
-	import ThemeToggle from '#lib/components/ThemeToggle/ThemeToggle.svelte';
+	import ThemeToggle from '#lib/components/ThemeToggle.svelte';
 	import NavLink from '#lib/components/NavLink.svelte';
-	import { scrollToSection } from '#lib/stores/scroll.ts';
 	import { page } from '$app/state';
 
+	// Section links are plain anchors: CSS in app.css makes the scroll smooth and keeps the
+	// section clear of this fixed bar, and SvelteKit handles them from the blog pages too.
 	const navLinks = [
 		{ href: '/#about', label: 'About' },
 		{ href: '/#work-experience', label: 'Experience' },
@@ -11,18 +12,7 @@
 		{ href: '/blog', label: 'Blog' }
 	];
 
-	function handleNavClick(event: MouseEvent, href: string) {
-		if (href.startsWith('/#')) {
-			event.preventDefault();
-			const isOnBlogRoute = page.url.pathname.startsWith('/blog');
-
-			if (isOnBlogRoute) {
-				window.location.href = href;
-			} else {
-				scrollToSection(href.substring(1));
-			}
-		}
-	}
+	const isCurrent = (href: string) => href === '/blog' && page.url.pathname.startsWith('/blog');
 </script>
 
 <nav
@@ -30,7 +20,7 @@
 >
 	<div class="container mx-auto px-4 py-3">
 		<div class="flex items-center justify-between">
-			<NavLink href="/" onClick={(e) => handleNavClick(e, '/#welcome')}>
+			<NavLink href="/">
 				<!-- Initials on phones so the links and theme toggle fit on one line -->
 				<span class="text-2xl font-bold">
 					<span class="sm:hidden" aria-hidden="true">TM</span>
@@ -40,7 +30,7 @@
 
 			<div class="flex items-center gap-3 text-sm sm:gap-6 sm:text-base">
 				{#each navLinks as link (link.href)}
-					<NavLink href={link.href} onClick={(e) => handleNavClick(e, link.href)}>
+					<NavLink href={link.href} current={isCurrent(link.href)}>
 						{link.label}
 					</NavLink>
 				{/each}

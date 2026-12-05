@@ -7,21 +7,23 @@
 	import { SITE_URL } from '#lib/site.ts';
 	import type { PageData } from './$types';
 
-	export let data: PageData;
+	let { data }: { data: PageData } = $props();
 
 	// Structured data so search engines know this page is about a person.
 	// "<" is escaped so the JSON can never close the surrounding <script> tag.
-	$: personJsonLd = JSON.stringify({
-		'@context': 'https://schema.org',
-		'@type': 'Person',
-		name: data.profile.name,
-		jobTitle: data.profile.role,
-		url: SITE_URL,
-		image: `${SITE_URL}/og-image.jpg`,
-		email: `mailto:${data.profile.contact.email}`,
-		address: { '@type': 'PostalAddress', addressLocality: 'Prague', addressCountry: 'CZ' },
-		sameAs: [data.profile.contact.linkedInLink, data.profile.contact.githubLink]
-	}).replace(/</g, '\\u003c');
+	const personJsonLd = $derived(
+		JSON.stringify({
+			'@context': 'https://schema.org',
+			'@type': 'Person',
+			name: data.profile.name,
+			jobTitle: data.profile.role,
+			url: SITE_URL,
+			image: `${SITE_URL}/og-image.jpg`,
+			email: `mailto:${data.profile.contact.email}`,
+			address: { '@type': 'PostalAddress', addressLocality: 'Prague', addressCountry: 'CZ' },
+			sameAs: [data.profile.contact.linkedInLink, data.profile.contact.githubLink]
+		}).replace(/</g, '\\u003c')
+	);
 </script>
 
 <Seo

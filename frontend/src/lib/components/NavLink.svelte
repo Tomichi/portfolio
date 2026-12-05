@@ -3,24 +3,18 @@
 
 	interface Props {
 		href: string;
-		external?: boolean;
-		children?: Snippet;
-		onClick?: (e: MouseEvent) => void;
+		/** Marks the link of the page being shown. */
+		current?: boolean;
+		children: Snippet;
 	}
 
-	let { href, external = false, children, onClick }: Props = $props();
-
-	function handleClick(e: MouseEvent) {
-		if (onClick) onClick(e);
-	}
+	let { href, current = false, children }: Props = $props();
 </script>
 
 <a
 	{href}
-	target={external ? '_blank' : undefined}
-	rel={external ? 'noopener noreferrer' : undefined}
-	class="text-foreground transition-colors duration-200 hover:text-muted-foreground"
-	onclick={handleClick}
+	aria-current={current ? 'page' : undefined}
+	class="text-foreground transition-colors duration-200 hover:text-muted-foreground aria-[current=page]:font-semibold"
 >
-	{@render children?.()}
+	{@render children()}
 </a>

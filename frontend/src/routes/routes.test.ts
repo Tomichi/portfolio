@@ -12,7 +12,8 @@ describe('blog post page', () => {
 	it('loads an existing post by slug', async () => {
 		const post = blogPosts[0];
 		const data = await loadBlogPost({ params: { name: post.slug } } as unknown as BlogLoadEvent);
-		expect(data).toEqual({ post });
+		expect(data).toMatchObject({ post });
+		expect(data?.Body).toBeTypeOf('function');
 	});
 
 	it('returns 404 for an unknown slug', async () => {

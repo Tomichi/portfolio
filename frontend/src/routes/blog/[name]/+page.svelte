@@ -1,5 +1,7 @@
 <script lang="ts">
+	import { ArrowLeft } from '@lucide/svelte';
 	import Seo from '#lib/components/Seo.svelte';
+	import { formatDate } from '#lib/utils/date.ts';
 	import type { PageData } from './$types';
 
 	interface Props {
@@ -28,11 +30,7 @@
 		</h1>
 		<div class="mb-8 flex items-center justify-center gap-6 text-base text-muted-foreground">
 			<time datetime={data.post.date} class="font-medium">
-				{new Date(data.post.date).toLocaleDateString('en-US', {
-					year: 'numeric',
-					month: 'long',
-					day: 'numeric'
-				})}
+				{formatDate(data.post.date)}
 			</time>
 			<span class="h-1.5 w-1.5 rounded-full bg-primary/50"></span>
 			<span>{data.post.readingTime} min read</span>
@@ -54,9 +52,7 @@
 	<div
 		class="mx-auto prose prose-lg max-w-3xl dark:prose-invert prose-headings:font-bold prose-a:text-primary prose-a:no-underline prose-a:transition-colors hover:prose-a:text-primary/80 prose-pre:rounded-lg prose-img:rounded-lg"
 	>
-		<!-- Post content is our own HTML from $lib/data/blog-posts.ts, not user input -->
-		<!-- eslint-disable-next-line svelte/no-at-html-tags -->
-		{@html data.post.content}
+		<data.Body />
 	</div>
 
 	<!-- Footer -->
@@ -83,18 +79,7 @@
 				href="/blog"
 				class="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
 			>
-				<svg
-					xmlns="http://www.w3.org/2000/svg"
-					class="h-4 w-4"
-					viewBox="0 0 20 20"
-					fill="currentColor"
-				>
-					<path
-						fill-rule="evenodd"
-						d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z"
-						clip-rule="evenodd"
-					/>
-				</svg>
+				<ArrowLeft class="h-4 w-4" aria-hidden="true" />
 				Back to all posts
 			</a>
 		</div>

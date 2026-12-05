@@ -5,6 +5,7 @@
 	import Github from '#lib/icons/Github.svelte';
 	import Number from '#lib/icons/Number.svelte';
 	import ContactRow from '#lib/components/ContactRow.svelte';
+	import SectionHeader from '#lib/components/SectionHeader.svelte';
 	import { displayUrl } from '#lib/utils/url.ts';
 	interface Props {
 		title: string;
@@ -32,11 +33,7 @@
 
 <section id="contact" class="bg-muted/80 py-20">
 	<div class="container mx-auto px-4">
-		<div class="mx-auto mb-16 max-w-3xl text-center">
-			<h2 class="mb-4 text-3xl font-bold">{title}</h2>
-			<div class="mx-auto mb-8 h-1 w-20 bg-primary"></div>
-			<p class="text-lg text-muted-foreground">{subtitle}</p>
-		</div>
+		<SectionHeader {title} {subtitle} />
 
 		<div class="mx-auto max-w-2xl">
 			<div class="rounded-lg border border-border bg-card p-5 shadow-lg">
