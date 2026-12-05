@@ -1,12 +1,7 @@
 <script lang="ts">
-	import {
-		type Skill,
-		type Achievement,
-		type Certification,
-		type Education,
-		type Language,
-		type Hobby
-	} from './types';
+	import Card from './Card.svelte';
+	import SectionHeader from './SectionHeader.svelte';
+	import type { Skill, Achievement, Certification, Education, Language, Hobby } from './types';
 
 	interface Props {
 		title: string;
@@ -35,26 +30,19 @@
 
 <section id="about" class="bg-muted/80 py-20">
 	<div class="container mx-auto px-4">
-		<!-- Header -->
-		<div class="mx-auto mb-16 max-w-3xl text-center">
-			<h2 class="mb-4 text-3xl font-bold">{title}</h2>
-			<div class="mx-auto mb-8 h-1 w-20 bg-primary"></div>
-			<p class="text-lg text-muted-foreground">{subtitle}</p>
-		</div>
+		<SectionHeader {title} {subtitle} />
 
 		<div class="grid grid-cols-1 items-start gap-12 lg:grid-cols-2">
 			<!-- Left Column -->
 			<div class="space-y-6">
 				<!-- Professional Summary -->
-				<div class="rounded-lg border border-border bg-card p-6 shadow-xs">
-					<h3 class="mb-4 text-xl font-semibold">Professional summary</h3>
+				<Card title="Professional summary">
 					<p class="leading-relaxed text-muted-foreground">
 						{professionalSummary}
 					</p>
-				</div>
+				</Card>
 
-				<div class="rounded-lg border border-border bg-card p-6 shadow-xs">
-					<h3 class="mb-4 text-xl font-semibold">Education</h3>
+				<Card title="Education">
 					{#each education as edu (edu.degree)}
 						<div class="mb-6 space-y-3">
 							<div class="flex items-start gap-4">
@@ -101,11 +89,10 @@
 							</p>
 						</div>
 					{/each}
-				</div>
+				</Card>
 
 				<!-- Certifications -->
-				<div class="rounded-lg border border-border bg-card p-6 shadow-xs">
-					<h3 class="mb-4 text-xl font-semibold">Professional certifications</h3>
+				<Card title="Professional certifications">
 					<div class="space-y-6">
 						{#each certifications as cert (cert.issuer)}
 							<div class="space-y-3">
@@ -123,11 +110,10 @@
 							</div>
 						{/each}
 					</div>
-				</div>
+				</Card>
 
 				<!-- Hobbies & Interests -->
-				<div class="rounded-lg border border-border bg-card p-6 shadow-xs">
-					<h3 class="mb-4 text-xl font-semibold">Hobbies & interests</h3>
+				<Card title="Hobbies & interests">
 					<div class="space-y-4">
 						{#each hobbies as hobby (hobby.name)}
 							<div>
@@ -138,14 +124,13 @@
 							</div>
 						{/each}
 					</div>
-				</div>
+				</Card>
 			</div>
 
 			<!-- Right Column -->
 			<div class="space-y-6">
 				{#each skills as { category, items } (category)}
-					<div class="rounded-lg border border-border bg-card p-6 shadow-xs">
-						<h3 class="mb-4 text-xl font-semibold">{category}</h3>
+					<Card title={category}>
 						<div class="flex flex-wrap gap-2">
 							{#each items as skill (skill)}
 								<span class="rounded-full bg-primary/10 px-3 py-1 text-sm text-primary">
@@ -153,12 +138,11 @@
 								</span>
 							{/each}
 						</div>
-					</div>
+					</Card>
 				{/each}
 
 				<!-- Achievements -->
-				<div class="rounded-lg border border-border bg-card p-6 shadow-xs">
-					<h3 class="mb-4 text-xl font-semibold">Additional achievements</h3>
+				<Card title="Additional achievements">
 					<ul class="space-y-3 text-muted-foreground">
 						{#each achievements as achievement (achievement.text)}
 							<li class="flex items-start">
@@ -167,11 +151,10 @@
 							</li>
 						{/each}
 					</ul>
-				</div>
+				</Card>
 
 				<!-- Languages -->
-				<div class="rounded-lg border border-border bg-card p-6 shadow-xs">
-					<h3 class="mb-4 text-xl font-semibold">Languages</h3>
+				<Card title="Languages">
 					<div class="space-y-3">
 						{#each languages as lang (lang.name)}
 							<div class="flex items-center justify-between">
@@ -182,7 +165,7 @@
 							</div>
 						{/each}
 					</div>
-				</div>
+				</Card>
 			</div>
 		</div>
 	</div>
