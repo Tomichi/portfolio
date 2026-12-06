@@ -1,6 +1,7 @@
 /*
- * Styles of the "Alpy 2026" deck, exported from Claude Slides. Every rule is scoped to .deck so
- * nothing leaks into the rest of the site after a client-side navigation.
+ * Styles of the "Alpy 2026" deck, exported from Claude Slides; the base every deck shares is in
+ * lib/presentation/deck.css. Every rule is scoped to .deck so nothing leaks into the rest of the
+ * site after a client-side navigation.
  * Lato 2 (SIL OFL, see lib/assets/fonts/OFL-Lato.txt), subset to Latin with Czech diacritics.
  */
 @font-face {
@@ -25,35 +26,6 @@
 	src: url('../../assets/fonts/lato-900.woff2') format('woff2');
 }
 
-/* What Claude Slides gives every slide: a 1920×1080 canvas, tag sizes, and divs that pin children */
-.deck section {
-	position: absolute;
-	left: 0;
-	top: 0;
-	width: 1920px;
-	height: 1080px;
-	overflow: hidden;
-}
-.deck section div {
-	position: relative;
-}
-.deck h1 {
-	font-size: 96px;
-	font-weight: 600;
-}
-.deck h2 {
-	font-size: 64px;
-	font-weight: 600;
-}
-.deck h3 {
-	font-size: 44px;
-	font-weight: 600;
-}
-.deck p {
-	font-size: 32px;
-}
-
-/* The deck's own CSS */
 .deck {
 	--navy: #0a1a33;
 	--navy-2: #12284d;
@@ -426,11 +398,5 @@
 	from {
 		opacity: 0;
 		transform: translateY(24px);
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.deck section * {
-		animation: none !important;
 	}
 }

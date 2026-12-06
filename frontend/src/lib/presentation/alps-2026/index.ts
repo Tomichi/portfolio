@@ -4,6 +4,8 @@
  * its photos are in static/presentation/alps-2026.
  */
 
+import { toSlides } from '#lib/presentation/slides.ts';
+
 const files = import.meta.glob<string>('./slides/*.html', {
 	query: '?raw',
 	import: 'default',
@@ -41,17 +43,4 @@ export const slideOrder = [
 	'dachstein'
 ];
 
-export interface Slide {
-	name: string;
-	html: string;
-	/** Paths of the images the slide shows, so the next slide can be fetched ahead. */
-	images: string[];
-}
-
-export const slides: Slide[] = slideOrder.map((name) => {
-	const html = files[`./slides/${name}.html`];
-	if (html === undefined) throw new Error(`Slide ${name}.html is missing`);
-	// Attributes may be on lines of their own (Prettier wraps long tags), hence \s before src.
-	const images = [...html.matchAll(/<img\b[^>]*\ssrc="([^"]+)"/g)].map((match) => match[1]);
-	return { name, html, images };
-});
+export const slides = toSlides(files, slideOrder);
