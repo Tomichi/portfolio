@@ -6,8 +6,9 @@
 
 	let { children } = $props();
 
-	// The presentation fills the whole window, without the site's navigation and footer.
-	const isPresentation = $derived(page.route.id === '/presentation');
+	// A deck (/presentation/<slug>) fills the whole window, without the site's navigation and
+	// footer; the list at /presentation is an ordinary page.
+	const isDeck = $derived(page.route.id?.startsWith('/presentation/') ?? false);
 </script>
 
 <!--
@@ -15,7 +16,7 @@
 	(it competes with the CSS) without making the font arrive any sooner.
 -->
 
-{#if isPresentation}
+{#if isDeck}
 	{@render children()}
 {:else}
 	<div class="min-h-screen bg-background">

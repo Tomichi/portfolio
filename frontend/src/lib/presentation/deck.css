@@ -1,0 +1,36 @@
+/*
+ * What Claude Slides gives every slide, for every deck: a 1920×1080 canvas, tag sizes, and divs
+ * that pin their children. A deck's own stylesheet comes on top. Scoped to .deck, the viewer.
+ */
+.deck section {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 1920px;
+	height: 1080px;
+	overflow: hidden;
+}
+.deck section div {
+	position: relative;
+}
+.deck h1 {
+	font-size: 96px;
+	font-weight: 600;
+}
+.deck h2 {
+	font-size: 64px;
+	font-weight: 600;
+}
+.deck h3 {
+	font-size: 44px;
+	font-weight: 600;
+}
+.deck p {
+	font-size: 32px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.deck section * {
+		animation: none !important;
+	}
+}
