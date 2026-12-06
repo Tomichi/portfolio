@@ -1,9 +1,13 @@
 <script lang="ts">
 	import Navigation from '#lib/components/Navigation.svelte';
 	import Footer from '#lib/components/Footer.svelte';
+	import { page } from '$app/state';
 	import '../app.css';
 
 	let { children } = $props();
+
+	// The presentation fills the whole window, without the site's navigation and footer.
+	const isPresentation = $derived(page.route.id === '/presentation');
 </script>
 
 <!--
@@ -11,9 +15,13 @@
 	(it competes with the CSS) without making the font arrive any sooner.
 -->
 
-<div class="min-h-screen bg-background">
-	<Navigation />
+{#if isPresentation}
 	{@render children()}
-</div>
+{:else}
+	<div class="min-h-screen bg-background">
+		<Navigation />
+		{@render children()}
+	</div>
 
-<Footer />
+	<Footer />
+{/if}
