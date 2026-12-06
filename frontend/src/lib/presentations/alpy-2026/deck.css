@@ -1,0 +1,436 @@
+/*
+ * Styles of the "Alpy 2026" deck, exported from Claude Slides. Every rule is scoped to .deck so
+ * nothing leaks into the rest of the site after a client-side navigation.
+ * Lato 2 (SIL OFL, see lib/assets/fonts/OFL-Lato.txt), subset to Latin with Czech diacritics.
+ */
+@font-face {
+	font-family: 'Lato';
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url('../../assets/fonts/lato-400.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'Lato';
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+	src: url('../../assets/fonts/lato-700.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'Lato';
+	font-style: normal;
+	font-weight: 900;
+	font-display: swap;
+	src: url('../../assets/fonts/lato-900.woff2') format('woff2');
+}
+
+/* What Claude Slides gives every slide: a 1920×1080 canvas, tag sizes, and divs that pin children */
+.deck section {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 1920px;
+	height: 1080px;
+	overflow: hidden;
+}
+.deck section div {
+	position: relative;
+}
+.deck h1 {
+	font-size: 96px;
+	font-weight: 600;
+}
+.deck h2 {
+	font-size: 64px;
+	font-weight: 600;
+}
+.deck h3 {
+	font-size: 44px;
+	font-weight: 600;
+}
+.deck p {
+	font-size: 32px;
+}
+
+/* The deck's own CSS */
+.deck {
+	--navy: #0a1a33;
+	--navy-2: #12284d;
+	--snow: #f4f7fa;
+	--mist: #c3d1e3;
+	--mint: #04edb5;
+	--azure: #0d61ff;
+	font-family: 'Lato', Arial, sans-serif;
+	line-height: 1.2;
+	color: #f4f7fa;
+}
+
+.deck section {
+	padding: 128px;
+	background: #0a1a33;
+	color: #f4f7fa;
+	box-sizing: border-box;
+}
+
+/* full-bleed photo + shading */
+.deck .bg {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 1920px;
+	height: 1080px;
+	object-fit: cover;
+	transform: scale(1.05);
+	animation: alpy-kb 14s ease-out both;
+}
+.deck .shade {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 1920px;
+	height: 1080px;
+	background: linear-gradient(180deg, rgba(8, 20, 40, 0) 38%, rgba(8, 20, 40, 0.88) 100%);
+}
+.deck .shade-top {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 1920px;
+	height: 1080px;
+	background: linear-gradient(180deg, rgba(8, 20, 40, 0.8) 0%, rgba(8, 20, 40, 0) 58%);
+}
+.deck .shade-full {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 1920px;
+	height: 1080px;
+	background: linear-gradient(180deg, rgba(8, 20, 40, 0.3) 0%, rgba(8, 20, 40, 0.9) 100%);
+}
+
+/* caption block bottom-left */
+.deck .cap {
+	position: absolute;
+	left: 128px;
+	bottom: 120px;
+	width: 1180px;
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	animation: alpy-rise 900ms ease-out both;
+	animation-delay: 300ms;
+}
+.deck .eyebrow {
+	font-size: 24px;
+	font-weight: 700;
+	letter-spacing: 4px;
+	color: #04edb5;
+}
+.deck .head {
+	font-size: 72px;
+	font-weight: 900;
+	line-height: 1.05;
+	color: #f4f7fa;
+	text-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);
+}
+.deck .sub {
+	font-size: 32px;
+	line-height: 1.35;
+	color: #e2e9f2;
+	text-shadow: 0 1px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* altitude badge bottom-right */
+.deck .alt {
+	position: absolute;
+	right: 128px;
+	bottom: 120px;
+	width: 440px;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 4px;
+	animation: alpy-rise 900ms ease-out both;
+	animation-delay: 600ms;
+}
+.deck .alt .num {
+	font-size: 72px;
+	font-weight: 900;
+	line-height: 1;
+	color: #f4f7fa;
+	white-space: nowrap;
+	text-align: right;
+	text-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);
+}
+.deck .alt .lbl {
+	font-size: 24px;
+	letter-spacing: 3px;
+	color: #04edb5;
+	font-weight: 700;
+	text-align: right;
+}
+
+/* cover + chapter titles */
+.deck .top {
+	position: absolute;
+	left: 128px;
+	top: 112px;
+	width: 1500px;
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	animation: alpy-rise 1000ms ease-out both;
+	animation-delay: 200ms;
+}
+.deck .mega {
+	font-size: 120px;
+	font-weight: 900;
+	line-height: 1;
+	color: #f4f7fa;
+	text-shadow: 0 2px 20px rgba(0, 0, 0, 0.35);
+}
+.deck .names {
+	font-size: 32px;
+	font-weight: 700;
+	color: #f4f7fa;
+}
+.deck .chapno {
+	font-size: 44px;
+	font-weight: 900;
+	color: #04edb5;
+}
+
+/* split layout for portrait photos */
+.deck .ph-r {
+	position: absolute;
+	left: 960px;
+	top: 0;
+	width: 960px;
+	height: 1080px;
+	object-fit: cover;
+}
+.deck .ph-l {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 960px;
+	height: 1080px;
+	object-fit: cover;
+}
+.deck .col {
+	width: 704px;
+	height: 824px;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	gap: 24px;
+	animation: alpy-rise 900ms ease-out both;
+	animation-delay: 200ms;
+}
+.deck .col-r {
+	margin-left: 960px;
+}
+.deck .col .sub {
+	text-shadow: none;
+	color: #c3d1e3;
+}
+.deck .col .head {
+	text-shadow: none;
+}
+.deck .thanks {
+	font-size: 44px;
+	font-weight: 900;
+	color: #04edb5;
+}
+
+/* route timeline */
+.deck .page-h {
+	font-size: 72px;
+	font-weight: 900;
+	line-height: 1.05;
+	color: #f4f7fa;
+}
+.deck .route {
+	position: relative;
+	width: 1664px;
+	margin-top: 96px;
+}
+.deck .route .rail {
+	position: absolute;
+	left: 0;
+	top: 12px;
+	width: 1600px;
+	border: none;
+	border-top: 4px solid #2a4470;
+}
+.deck .route .dot {
+	position: absolute;
+	top: 0;
+	width: 28px;
+	height: 28px;
+	background: #04edb5;
+}
+.deck .route .dot-end {
+	background: #0d61ff;
+}
+.deck .stops {
+	display: grid;
+	grid-template-columns: repeat(5, 1fr);
+	gap: 32px;
+	padding-top: 64px;
+}
+.deck .stop {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+.deck .stop .when {
+	font-size: 24px;
+	font-weight: 700;
+	letter-spacing: 2px;
+	color: #04edb5;
+}
+.deck .stop .where {
+	font-size: 44px;
+	font-weight: 900;
+	line-height: 1.05;
+	color: #f4f7fa;
+}
+.deck .stop .what {
+	font-size: 24px;
+	line-height: 1.4;
+	color: #c3d1e3;
+}
+
+/* map + stops */
+.deck .map-row {
+	display: flex;
+	gap: 40px;
+	margin-top: 40px;
+}
+.deck .map {
+	width: 920px;
+	height: 700px;
+	object-fit: contain;
+	border-radius: 16px;
+}
+.deck .stops-v {
+	width: 704px;
+	height: 700px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+.deck .stops-v .stop {
+	gap: 6px;
+}
+
+/* numbers + elevation profile */
+.deck .stats {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 32px;
+	margin-top: 48px;
+}
+.deck .stat {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+.deck .stat .v {
+	font-size: 72px;
+	font-weight: 900;
+	line-height: 1;
+	color: #f4f7fa;
+	white-space: nowrap;
+}
+.deck .stat .k {
+	font-size: 24px;
+	line-height: 1.3;
+	color: #c3d1e3;
+}
+.deck .chart {
+	position: relative;
+	width: 1664px;
+	height: 430px;
+	margin-top: 40px;
+}
+.deck .chart .plot {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 1664px;
+	height: 420px;
+}
+.deck .chart .pk {
+	position: absolute;
+	width: 360px;
+	font-size: 24px;
+	font-weight: 700;
+	color: #f4f7fa;
+}
+.deck .chart .day {
+	position: absolute;
+	top: 430px;
+	width: 160px;
+	font-size: 24px;
+	color: #8fa3bf;
+}
+.deck .chart .src {
+	position: absolute;
+	right: 0;
+	top: 430px;
+	width: 700px;
+	font-size: 24px;
+	color: #8fa3bf;
+	text-align: right;
+}
+
+/* route overlays (red line + tags) */
+.deck .still {
+	transform: none;
+	animation: none;
+}
+.deck .ov {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 1920px;
+	height: 1080px;
+}
+.deck .tag {
+	position: absolute;
+	font-size: 24px;
+	font-weight: 900;
+	line-height: 1.2;
+	color: #fbfbf8;
+	background: #d92b26;
+	padding: 8px 16px;
+	border-radius: 8px;
+	white-space: nowrap;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+	animation: alpy-rise 600ms ease-out both;
+	animation-delay: 1800ms;
+}
+.deck .tag-quiet {
+	background: rgba(8, 20, 40, 0.78);
+}
+
+@keyframes alpy-kb {
+	from {
+		transform: scale(1);
+	}
+}
+@keyframes alpy-rise {
+	from {
+		opacity: 0;
+		transform: translateY(24px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.deck section * {
+		animation: none !important;
+	}
+}
