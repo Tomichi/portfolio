@@ -1,22 +1,31 @@
 import { existsSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { slideOrder, slides } from './index.ts';
 
-const staticDir = new URL('../../../../static', import.meta.url).pathname;
+const staticDir = fileURLToPath(new URL('../../../../static', import.meta.url));
 
 describe('Alpy 2026 presentation', () => {
 	it('presents every slide file once', () => {
-		const files = readdirSync(new URL('./slides', import.meta.url)).map((f) =>
-			f.replace(/\.html$/, '')
+		const files = readdirSync(new URL('./slides', import.meta.url)).map((file) =>
+			file.replace(/\.html$/, '')
 		);
 		expect([...slideOrder].sort()).toEqual(files.sort());
 		expect(new Set(slideOrder).size).toBe(slideOrder.length);
 	});
 
+	it('finds every photo of a slide', () => {
+		for (const slide of slides) {
+			const imgTags = slide.html.match(/<img\b/g) ?? [];
+			expect(slide.images, slide.name).toHaveLength(imgTags.length);
+		}
+	});
+
 	it('only shows photos that are in static/', () => {
 		for (const slide of slides) {
 			for (const src of slide.images) {
-				expect(existsSync(staticDir + src), `${slide.name}: ${src}`).toBe(true);
+				expect(existsSync(join(staticDir, src)), `${slide.name}: ${src}`).toBe(true);
 			}
 		}
 	});

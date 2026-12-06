@@ -82,7 +82,7 @@
 	height: 1080px;
 	object-fit: cover;
 	transform: scale(1.05);
-	animation: alpy-kb 14s ease-out both;
+	animation: alpy-ken-burns 14s ease-out both;
 }
 .deck .shade {
 	position: absolute;
@@ -417,7 +417,7 @@
 	background: rgba(8, 20, 40, 0.78);
 }
 
-@keyframes alpy-kb {
+@keyframes alpy-ken-burns {
 	from {
 		transform: scale(1);
 	}

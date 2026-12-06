@@ -51,7 +51,9 @@ export interface Slide {
 export const slides: Slide[] = slideOrder.map((name) => {
 	const html = files[`./slides/${name}.html`];
 	if (html === undefined) throw new Error(`Slide ${name}.html is missing`);
-	return { name, html, images: [...html.matchAll(/<img[^>]* src="([^"]+)"/g)].map((m) => m[1]) };
+	// Attributes may be on lines of their own (Prettier wraps long tags), hence \s before src.
+	const images = [...html.matchAll(/<img\b[^>]*\ssrc="([^"]+)"/g)].map((match) => match[1]);
+	return { name, html, images };
 });
 
 export const deck = {
