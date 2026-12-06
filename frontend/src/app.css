@@ -113,7 +113,10 @@
 			scroll-behavior: auto;
 		}
 	}
-	a {
+	/* Tailwind v4 no longer gives buttons a pointer cursor */
+	a,
+	button:not(:disabled),
+	[role='button']:not(:disabled) {
 		@apply cursor-pointer;
 	}
 	:root {
