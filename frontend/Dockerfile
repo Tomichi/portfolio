@@ -1,14 +1,15 @@
 # syntax=docker/dockerfile:1
 
-FROM node:24-alpine AS builder
+FROM node:26-alpine AS builder
 
 WORKDIR /app
 
 ENV CI=true \
     COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 
-# pnpm version comes from "packageManager" in package.json
-RUN corepack enable
+# pnpm version comes from "packageManager" in package.json.
+# Node 25+ no longer bundles Corepack, so install it first.
+RUN npm install -g corepack && corepack enable
 
 COPY package.json pnpm-lock.yaml .npmrc ./
 RUN --mount=type=cache,id=pnpm-store,target=/root/.local/share/pnpm/store \
@@ -20,7 +21,7 @@ RUN pnpm build
 
 # adapter-node bundles everything the server needs into build/,
 # so the runtime image needs no node_modules at all.
-FROM node:24-alpine
+FROM node:26-alpine
 
 WORKDIR /app
 
