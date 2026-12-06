@@ -7,8 +7,9 @@ WORKDIR /app
 ENV CI=true \
     COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 
-# pnpm version comes from "packageManager" in package.json
-RUN corepack enable
+# pnpm version comes from "packageManager" in package.json.
+# Node 25+ no longer bundles Corepack, so install it first.
+RUN npm install -g corepack && corepack enable
 
 COPY package.json pnpm-lock.yaml .npmrc ./
 RUN --mount=type=cache,id=pnpm-store,target=/root/.local/share/pnpm/store \
