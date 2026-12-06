@@ -3,7 +3,7 @@ import { render } from 'svelte/server';
 import HomePage from './+page.svelte';
 import { load as loadHome } from './+page';
 import BlogPostPage from './blog/[name]/+page.svelte';
-import { blogPosts } from '#lib/data/blog-posts.ts';
+import { blogPosts, loadPostBody } from '#lib/data/blog-posts.ts';
 
 const meta = (head: string, attr: 'name' | 'property', key: string) =>
 	head.match(new RegExp(`<meta ${attr}="${key}" content="([^"]*)"`))?.[1];
@@ -31,14 +31,20 @@ describe('home page head', () => {
 	});
 });
 
-describe('blog post head', () => {
-	const post = blogPosts[0];
-	const { head } = render(BlogPostPage, { props: { data: { post } } as never });
+const post = blogPosts[0];
+const Body = await loadPostBody(post.slug);
+
+describe('blog post page', () => {
+	const { head, body } = render(BlogPostPage, { props: { data: { post, Body } } as never });
 
 	it('is an article with an absolute canonical URL and cover image', () => {
 		expect(meta(head, 'property', 'og:type')).toBe('article');
 		expect(meta(head, 'property', 'og:url')).toBe(`https://tomas-michna.com/blog/${post.slug}`);
 		expect(meta(head, 'property', 'og:image')).toMatch(/^https:\/\/tomas-michna\.com\//);
 		expect(meta(head, 'property', 'article:published_time')).toBe(post.date);
+	});
+
+	it('renders the Markdown body', () => {
+		expect(body).toContain("That's why I chose this path.");
 	});
 });

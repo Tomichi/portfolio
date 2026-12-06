@@ -1,5 +1,7 @@
 <script lang="ts">
+	import { ArrowRight } from '@lucide/svelte';
 	import Seo from '#lib/components/Seo.svelte';
+	import { formatDate } from '#lib/utils/date.ts';
 	import type { PageData } from './$types';
 
 	interface Props {
@@ -11,7 +13,7 @@
 
 <Seo
 	title="Blog - Tomáš Michna"
-	description="Articles about web development, technology, and software engineering."
+	description="Personal stories from my career: startups, robotics and software engineering."
 	path="/blog"
 />
 
@@ -56,11 +58,7 @@
 					<div class="flex flex-1 flex-col p-6">
 						<div class="mb-4 flex items-center gap-4 text-sm text-muted-foreground">
 							<time datetime={post.date} class="font-medium">
-								{new Date(post.date).toLocaleDateString('en-US', {
-									year: 'numeric',
-									month: 'long',
-									day: 'numeric'
-								})}
+								{formatDate(post.date)}
 							</time>
 							<span>•</span>
 							<span>{post.readingTime} min read</span>
@@ -78,18 +76,10 @@
 
 						<div class="mt-auto flex items-center text-sm font-medium text-primary">
 							Read more
-							<svg
-								xmlns="http://www.w3.org/2000/svg"
+							<ArrowRight
 								class="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1"
-								viewBox="0 0 20 20"
-								fill="currentColor"
-							>
-								<path
-									fill-rule="evenodd"
-									d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
-									clip-rule="evenodd"
-								/>
-							</svg>
+								aria-hidden="true"
+							/>
 						</div>
 					</div>
 				</a>

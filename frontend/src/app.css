@@ -103,7 +103,20 @@
 }
 
 @layer base {
-	a {
+	html {
+		scroll-behavior: smooth;
+		/* Section links stop below the fixed navigation bar */
+		scroll-padding-top: 5rem;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		html {
+			scroll-behavior: auto;
+		}
+	}
+	/* Tailwind v4 leaves buttons with the default cursor */
+	a,
+	button:not(:disabled),
+	[role='button']:not(:disabled) {
 		@apply cursor-pointer;
 	}
 	:root {

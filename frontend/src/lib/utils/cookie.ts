@@ -13,4 +13,9 @@ export class CookieManager {
 		const row = document.cookie.split('; ').find((row) => row.startsWith(`${name}=`));
 		return row?.slice(name.length + 1);
 	}
+
+	static remove(name: string): void {
+		if (!browser) return;
+		document.cookie = `${name}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;SameSite=Strict`;
+	}
 }
