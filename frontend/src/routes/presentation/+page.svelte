@@ -1,7 +1,17 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
+	import { goto } from '$app/navigation';
 	import { ArrowRight } from '@lucide/svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import { presentations } from '#lib/presentation/index.ts';
+
+	// The Alps deck was first published here, so links like /presentation#7 open its slide.
+	onMount(() => {
+		if (/^#\d+$/.test(location.hash)) {
+			// eslint-disable-next-line svelte/no-navigation-without-resolve -- no base path; keeps the hash
+			goto(`/presentation/alps-2026${location.hash}`, { replaceState: true });
+		}
+	});
 </script>
 
 <Seo
@@ -29,19 +39,21 @@
 							src={presentation.cover}
 							alt=""
 							class="h-full w-full object-cover transition-transform duration-500 will-change-transform group-hover:scale-105"
-							loading="lazy"
 							decoding="async"
 						/>
 					</div>
 
-					<div class="flex flex-1 flex-col p-6" lang={presentation.lang}>
+					<div class="flex flex-1 flex-col p-6">
 						<h2
+							lang={presentation.lang}
 							class="mb-3 text-2xl font-bold text-foreground transition-colors group-hover:text-primary"
 						>
 							{presentation.title}
 						</h2>
-						<p class="mb-4 flex-1 text-muted-foreground">{presentation.description}</p>
-						<div class="mt-auto flex items-center text-sm font-medium text-primary" lang="en">
+						<p lang={presentation.lang} class="mb-4 flex-1 text-muted-foreground">
+							{presentation.description}
+						</p>
+						<div class="mt-auto flex items-center text-sm font-medium text-primary">
 							View slides
 							<ArrowRight
 								class="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1"
