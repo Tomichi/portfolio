@@ -15,6 +15,13 @@ describe('Alps 2026 presentation', () => {
 		expect(new Set(slideOrder).size).toBe(slideOrder.length);
 	});
 
+	it('finds every photo of a slide, so the check below covers them all', () => {
+		for (const slide of slides) {
+			const imgTags = slide.html.match(/<img\b/g) ?? [];
+			expect(slide.images, slide.name).toHaveLength(imgTags.length);
+		}
+	});
+
 	it('only shows photos that are in static/', () => {
 		for (const slide of slides) {
 			for (const src of slide.images) {

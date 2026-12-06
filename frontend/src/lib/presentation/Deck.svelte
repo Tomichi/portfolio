@@ -6,7 +6,7 @@
 	import { onMount } from 'svelte';
 	import { fade } from 'svelte/transition';
 	import { prefersReducedMotion } from 'svelte/motion';
-	import { replaceState } from '$app/navigation';
+	import { goto } from '$app/navigation';
 	import { ChevronLeft, ChevronRight, Maximize, Minimize, X } from '@lucide/svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import type { Presentation } from '#lib/presentation/index.ts';
@@ -44,14 +44,18 @@
 	);
 	const fadeMs = $derived(prefersReducedMotion.current || !hasTurned ? 0 : 400);
 
+	/** Puts the slide's number in the address, which keeps the place on reload and makes it linkable. */
+	function showInAddress(position: number) {
+		// eslint-disable-next-line svelte/no-navigation-without-resolve -- only the hash changes
+		goto(`#${position + 1}`, { shallow: true, replace: true });
+	}
+
 	function goTo(to: number) {
 		const next = Math.max(0, Math.min(last, to));
 		if (next === index) return;
 		hasTurned = true;
 		index = next;
-		// The slide number in the address keeps the place on reload and makes it linkable.
-		// eslint-disable-next-line svelte/no-navigation-without-resolve -- only the hash changes
-		replaceState(`#${next + 1}`, {});
+		showInAddress(next);
 	}
 
 	function toggleFullscreen() {
@@ -71,7 +75,9 @@
 
 	function onHashchange() {
 		const fromHash = slideFromHash();
-		if (fromHash !== undefined) goTo(fromHash);
+		// A number that names no slide (#99) gives way to the slide shown.
+		if (fromHash === undefined) showInAddress(index);
+		else goTo(fromHash);
 	}
 
 	function onKeydown(e: KeyboardEvent) {
@@ -133,8 +139,7 @@
 		const fromHash = slideFromHash();
 		index = fromHash ?? 0;
 		// A number that names no slide (#99) would stay in the address beside slide 1.
-		// eslint-disable-next-line svelte/no-navigation-without-resolve -- only the hash changes
-		if (location.hash && fromHash === undefined) replaceState('#1', {});
+		if (location.hash && fromHash === undefined) showInAddress(0);
 		// iPhone Safari can't put a page element in full screen.
 		canFullscreen = document.fullscreenEnabled;
 
@@ -159,8 +164,10 @@
 	noindex
 />
 
-<div bind:this={root} class="deck fixed inset-0 overflow-hidden bg-black" lang={presentation.lang}>
+<!-- deck-<slug> scopes the deck's own stylesheet, so it stays off other decks after a visit -->
+<div bind:this={root} class="deck deck-{presentation.slug} fixed inset-0 overflow-hidden bg-black">
 	<div
+		lang={presentation.lang}
 		class="absolute top-1/2 left-1/2 touch-pan-y select-none"
 		class:invisible={!scale}
 		style:width="{WIDTH}px"

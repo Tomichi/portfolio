@@ -9,7 +9,7 @@
 	onMount(() => {
 		if (/^#\d+$/.test(location.hash)) {
 			// eslint-disable-next-line svelte/no-navigation-without-resolve -- no base path; keeps the hash
-			goto(`/presentation/alps-2026${location.hash}`, { replaceState: true });
+			goto(`/presentation/alps-2026${location.hash}`, { replace: true });
 		}
 	});
 </script>

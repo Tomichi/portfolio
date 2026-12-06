@@ -1,7 +1,7 @@
 /*
  * Styles of the "Alpy 2026" deck, exported from Claude Slides; the base every deck shares is in
- * lib/presentation/deck.css. Every rule is scoped to .deck so nothing leaks into the rest of the
- * site after a client-side navigation.
+ * lib/presentation/deck.css. Every rule is scoped to .deck-alps-2026 so nothing leaks into the rest
+ * of the site, or into another deck, after a client-side navigation.
  * Lato 2 (SIL OFL, see lib/assets/fonts/OFL-Lato.txt), subset to Latin with Czech diacritics.
  */
 @font-face {
@@ -26,7 +26,7 @@
 	src: url('../../assets/fonts/lato-900.woff2') format('woff2');
 }
 
-.deck {
+.deck-alps-2026 {
 	--navy: #0a1a33;
 	--navy-2: #12284d;
 	--snow: #f4f7fa;
@@ -38,7 +38,7 @@
 	color: #f4f7fa;
 }
 
-.deck section {
+.deck-alps-2026 section {
 	padding: 128px;
 	background: #0a1a33;
 	color: #f4f7fa;
@@ -46,7 +46,7 @@
 }
 
 /* full-bleed photo + shading */
-.deck .bg {
+.deck-alps-2026 .bg {
 	position: absolute;
 	left: 0;
 	top: 0;
@@ -56,7 +56,7 @@
 	transform: scale(1.05);
 	animation: alps-ken-burns 14s ease-out both;
 }
-.deck .shade {
+.deck-alps-2026 .shade {
 	position: absolute;
 	left: 0;
 	top: 0;
@@ -64,7 +64,7 @@
 	height: 1080px;
 	background: linear-gradient(180deg, rgba(8, 20, 40, 0) 38%, rgba(8, 20, 40, 0.88) 100%);
 }
-.deck .shade-top {
+.deck-alps-2026 .shade-top {
 	position: absolute;
 	left: 0;
 	top: 0;
@@ -72,7 +72,7 @@
 	height: 1080px;
 	background: linear-gradient(180deg, rgba(8, 20, 40, 0.8) 0%, rgba(8, 20, 40, 0) 58%);
 }
-.deck .shade-full {
+.deck-alps-2026 .shade-full {
 	position: absolute;
 	left: 0;
 	top: 0;
@@ -82,7 +82,7 @@
 }
 
 /* caption block bottom-left */
-.deck .cap {
+.deck-alps-2026 .cap {
 	position: absolute;
 	left: 128px;
 	bottom: 120px;
@@ -93,20 +93,20 @@
 	animation: alps-rise 900ms ease-out both;
 	animation-delay: 300ms;
 }
-.deck .eyebrow {
+.deck-alps-2026 .eyebrow {
 	font-size: 24px;
 	font-weight: 700;
 	letter-spacing: 4px;
 	color: #04edb5;
 }
-.deck .head {
+.deck-alps-2026 .head {
 	font-size: 72px;
 	font-weight: 900;
 	line-height: 1.05;
 	color: #f4f7fa;
 	text-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);
 }
-.deck .sub {
+.deck-alps-2026 .sub {
 	font-size: 32px;
 	line-height: 1.35;
 	color: #e2e9f2;
@@ -114,7 +114,7 @@
 }
 
 /* altitude badge bottom-right */
-.deck .alt {
+.deck-alps-2026 .alt {
 	position: absolute;
 	right: 128px;
 	bottom: 120px;
@@ -126,7 +126,7 @@
 	animation: alps-rise 900ms ease-out both;
 	animation-delay: 600ms;
 }
-.deck .alt .num {
+.deck-alps-2026 .alt .num {
 	font-size: 72px;
 	font-weight: 900;
 	line-height: 1;
@@ -135,7 +135,7 @@
 	text-align: right;
 	text-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);
 }
-.deck .alt .lbl {
+.deck-alps-2026 .alt .lbl {
 	font-size: 24px;
 	letter-spacing: 3px;
 	color: #04edb5;
@@ -144,7 +144,7 @@
 }
 
 /* cover + chapter titles */
-.deck .top {
+.deck-alps-2026 .top {
 	position: absolute;
 	left: 128px;
 	top: 112px;
@@ -155,26 +155,26 @@
 	animation: alps-rise 1000ms ease-out both;
 	animation-delay: 200ms;
 }
-.deck .mega {
+.deck-alps-2026 .mega {
 	font-size: 120px;
 	font-weight: 900;
 	line-height: 1;
 	color: #f4f7fa;
 	text-shadow: 0 2px 20px rgba(0, 0, 0, 0.35);
 }
-.deck .names {
+.deck-alps-2026 .names {
 	font-size: 32px;
 	font-weight: 700;
 	color: #f4f7fa;
 }
-.deck .chapno {
+.deck-alps-2026 .chapno {
 	font-size: 44px;
 	font-weight: 900;
 	color: #04edb5;
 }
 
 /* split layout for portrait photos */
-.deck .ph-r {
+.deck-alps-2026 .ph-r {
 	position: absolute;
 	left: 960px;
 	top: 0;
@@ -182,7 +182,7 @@
 	height: 1080px;
 	object-fit: cover;
 }
-.deck .ph-l {
+.deck-alps-2026 .ph-l {
 	position: absolute;
 	left: 0;
 	top: 0;
@@ -190,7 +190,7 @@
 	height: 1080px;
 	object-fit: cover;
 }
-.deck .col {
+.deck-alps-2026 .col {
 	width: 704px;
 	height: 824px;
 	display: flex;
@@ -200,35 +200,35 @@
 	animation: alps-rise 900ms ease-out both;
 	animation-delay: 200ms;
 }
-.deck .col-r {
+.deck-alps-2026 .col-r {
 	margin-left: 960px;
 }
-.deck .col .sub {
+.deck-alps-2026 .col .sub {
 	text-shadow: none;
 	color: #c3d1e3;
 }
-.deck .col .head {
+.deck-alps-2026 .col .head {
 	text-shadow: none;
 }
-.deck .thanks {
+.deck-alps-2026 .thanks {
 	font-size: 44px;
 	font-weight: 900;
 	color: #04edb5;
 }
 
 /* route timeline */
-.deck .page-h {
+.deck-alps-2026 .page-h {
 	font-size: 72px;
 	font-weight: 900;
 	line-height: 1.05;
 	color: #f4f7fa;
 }
-.deck .route {
+.deck-alps-2026 .route {
 	position: relative;
 	width: 1664px;
 	margin-top: 96px;
 }
-.deck .route .rail {
+.deck-alps-2026 .route .rail {
 	position: absolute;
 	left: 0;
 	top: 12px;
@@ -236,120 +236,120 @@
 	border: none;
 	border-top: 4px solid #2a4470;
 }
-.deck .route .dot {
+.deck-alps-2026 .route .dot {
 	position: absolute;
 	top: 0;
 	width: 28px;
 	height: 28px;
 	background: #04edb5;
 }
-.deck .route .dot-end {
+.deck-alps-2026 .route .dot-end {
 	background: #0d61ff;
 }
-.deck .stops {
+.deck-alps-2026 .stops {
 	display: grid;
 	grid-template-columns: repeat(5, 1fr);
 	gap: 32px;
 	padding-top: 64px;
 }
-.deck .stop {
+.deck-alps-2026 .stop {
 	display: flex;
 	flex-direction: column;
 	gap: 12px;
 }
-.deck .stop .when {
+.deck-alps-2026 .stop .when {
 	font-size: 24px;
 	font-weight: 700;
 	letter-spacing: 2px;
 	color: #04edb5;
 }
-.deck .stop .where {
+.deck-alps-2026 .stop .where {
 	font-size: 44px;
 	font-weight: 900;
 	line-height: 1.05;
 	color: #f4f7fa;
 }
-.deck .stop .what {
+.deck-alps-2026 .stop .what {
 	font-size: 24px;
 	line-height: 1.4;
 	color: #c3d1e3;
 }
 
 /* map + stops */
-.deck .map-row {
+.deck-alps-2026 .map-row {
 	display: flex;
 	gap: 40px;
 	margin-top: 40px;
 }
-.deck .map {
+.deck-alps-2026 .map {
 	width: 920px;
 	height: 700px;
 	object-fit: contain;
 	border-radius: 16px;
 }
-.deck .stops-v {
+.deck-alps-2026 .stops-v {
 	width: 704px;
 	height: 700px;
 	display: flex;
 	flex-direction: column;
 	justify-content: space-between;
 }
-.deck .stops-v .stop {
+.deck-alps-2026 .stops-v .stop {
 	gap: 6px;
 }
 
 /* numbers + elevation profile */
-.deck .stats {
+.deck-alps-2026 .stats {
 	display: grid;
 	grid-template-columns: repeat(4, 1fr);
 	gap: 32px;
 	margin-top: 48px;
 }
-.deck .stat {
+.deck-alps-2026 .stat {
 	display: flex;
 	flex-direction: column;
 	gap: 6px;
 }
-.deck .stat .v {
+.deck-alps-2026 .stat .v {
 	font-size: 72px;
 	font-weight: 900;
 	line-height: 1;
 	color: #f4f7fa;
 	white-space: nowrap;
 }
-.deck .stat .k {
+.deck-alps-2026 .stat .k {
 	font-size: 24px;
 	line-height: 1.3;
 	color: #c3d1e3;
 }
-.deck .chart {
+.deck-alps-2026 .chart {
 	position: relative;
 	width: 1664px;
 	height: 430px;
 	margin-top: 40px;
 }
-.deck .chart .plot {
+.deck-alps-2026 .chart .plot {
 	position: absolute;
 	left: 0;
 	top: 0;
 	width: 1664px;
 	height: 420px;
 }
-.deck .chart .pk {
+.deck-alps-2026 .chart .pk {
 	position: absolute;
 	width: 360px;
 	font-size: 24px;
 	font-weight: 700;
 	color: #f4f7fa;
 }
-.deck .chart .day {
+.deck-alps-2026 .chart .day {
 	position: absolute;
 	top: 430px;
 	width: 160px;
 	font-size: 24px;
 	color: #8fa3bf;
 }
-.deck .chart .src {
+.deck-alps-2026 .chart .src {
 	position: absolute;
 	right: 0;
 	top: 430px;
@@ -360,18 +360,18 @@
 }
 
 /* route overlays (red line + tags) */
-.deck .still {
+.deck-alps-2026 .still {
 	transform: none;
 	animation: none;
 }
-.deck .ov {
+.deck-alps-2026 .ov {
 	position: absolute;
 	left: 0;
 	top: 0;
 	width: 1920px;
 	height: 1080px;
 }
-.deck .tag {
+.deck-alps-2026 .tag {
 	position: absolute;
 	font-size: 24px;
 	font-weight: 900;
@@ -385,7 +385,7 @@
 	animation: alps-rise 600ms ease-out both;
 	animation-delay: 1800ms;
 }
-.deck .tag-quiet {
+.deck-alps-2026 .tag-quiet {
 	background: rgba(8, 20, 40, 0.78);
 }
 
