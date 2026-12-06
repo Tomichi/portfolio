@@ -11,6 +11,8 @@
 		type?: 'website' | 'article';
 		/** ISO date for articles. */
 		publishedTime?: string;
+		/** Keep the page out of search results (it is reachable by link only). */
+		noindex?: boolean;
 	}
 
 	let {
@@ -19,7 +21,8 @@
 		path,
 		image = '/og-image.jpg',
 		type = 'website',
-		publishedTime
+		publishedTime,
+		noindex = false
 	}: Props = $props();
 
 	// Social networks need absolute URLs.
@@ -31,6 +34,9 @@
 	<title>{title}</title>
 	<meta name="description" content={description} />
 	<link rel="canonical" href={url} />
+	{#if noindex}
+		<meta name="robots" content="noindex" />
+	{/if}
 
 	<meta property="og:type" content={type} />
 	<meta property="og:site_name" content="Tomáš Michna" />

@@ -24,6 +24,11 @@ describe('blog post page', () => {
 });
 
 describe('sitemap.xml', () => {
+	it('leaves out the presentations, which are reachable by link only', async () => {
+		const xml = await (await getSitemap(serverEvent)).text();
+		expect(xml).not.toContain('/presentation');
+	});
+
 	it('is served as XML', async () => {
 		const response = await getSitemap(serverEvent);
 		expect(response.headers.get('Content-Type')).toBe('application/xml');
