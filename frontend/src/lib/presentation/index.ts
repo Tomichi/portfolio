@@ -6,7 +6,7 @@ export interface Presentation {
 	slug: string;
 	title: string;
 	description: string;
-	/** Language of the slides, for the lang attribute. */
+	/** Language of the title, description and slides, for the lang attribute. */
 	lang: string;
 	cover: string;
 }

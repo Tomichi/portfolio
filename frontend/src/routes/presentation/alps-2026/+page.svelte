@@ -91,6 +91,7 @@
 				goTo(last);
 				break;
 			case 'f':
+			case 'F':
 				toggleFullscreen();
 				break;
 			default:
@@ -119,7 +120,11 @@
 	}
 
 	onMount(() => {
-		index = slideFromHash() ?? 0;
+		const fromHash = slideFromHash();
+		index = fromHash ?? 0;
+		// A number that names no slide (#99) would stay in the address beside slide 1.
+		// eslint-disable-next-line svelte/no-navigation-without-resolve -- only the hash changes
+		if (location.hash && fromHash === undefined) replaceState('#1', {});
 		// iPhone Safari can't put a page element in full screen.
 		canFullscreen = document.fullscreenEnabled;
 
